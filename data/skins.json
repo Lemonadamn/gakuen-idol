@@ -404,5 +404,29 @@
     "awakenedType": "video",
     "awakened": "img/skins/ume_endless/awakened.mp4",
     "poster": "img/skins/ume_endless/poster.jpg"
+  },
+  {
+    "id": "china_michinaru",
+    "idol": "china",
+    "name": "みちなるひろがる",
+    "nameZh": "路渐延伸",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/china_michinaru/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/china_michinaru/awakened.mp4",
+    "poster": "img/skins/china_michinaru/poster.jpg"
+  },
+  {
+    "id": "hiro_michinaru",
+    "idol": "hiro",
+    "name": "みちなるひろがる",
+    "nameZh": "路渐延伸",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/hiro_michinaru/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/hiro_michinaru/awakened.mp4",
+    "poster": "img/skins/hiro_michinaru/poster.jpg"
   }
 ]
