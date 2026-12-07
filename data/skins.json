@@ -656,5 +656,27 @@
     "base": "img/skins/kotone_kawaii/base.webp",
     "awakenedType": "image",
     "awakened": "img/skins/kotone_kawaii/awakened.webp"
+  },
+  {
+    "id": "mao_hajimari",
+    "idol": "mao",
+    "name": "はじまりはカッコよく",
+    "nameZh": "开头就要帅气",
+    "rarity": "SR",
+    "style": "sense",
+    "base": "img/skins/mao_hajimari/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/mao_hajimari/awakened.webp"
+  },
+  {
+    "id": "lilja_ippo",
+    "idol": "lilja",
+    "name": "一つ踏み出した先に",
+    "nameZh": "在迈出一步之后",
+    "rarity": "SR",
+    "style": "logic",
+    "base": "img/skins/lilja_ippo/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/lilja_ippo/awakened.webp"
   }
 ]
