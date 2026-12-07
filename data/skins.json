@@ -498,5 +498,28 @@
     "awakenedType": "video",
     "awakened": "img/skins/saki_iris/awakened.mp4",
     "poster": "img/skins/saki_iris/poster.jpg"
+  },
+  {
+    "id": "temari_yukidoke",
+    "idol": "temari",
+    "name": "雪解けに",
+    "nameZh": "雪融之时",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/temari_yukidoke/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/temari_yukidoke/awakened.webp"
+  },
+  {
+    "id": "china_yukidoke",
+    "idol": "china",
+    "name": "雪解けに",
+    "nameZh": "雪融之时",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/china_yukidoke/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/china_yukidoke/awakened.mp4",
+    "poster": "img/skins/china_yukidoke/poster.jpg"
   }
 ]
