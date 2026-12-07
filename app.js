@@ -161,10 +161,15 @@ function openSkin(sk, it, push = true) {
     const v = document.createElement('video');
     v.src = sk.awakened;
     v.poster = sk.poster || '';
-    v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.preload = 'auto';
+    v.loop = true; v.muted = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.addEventListener('playing', () => v.classList.add('is-playing'));
+    v.addEventListener('waiting', () => v.classList.remove('is-playing'));
     wrap.appendChild(v);
-    v.play().catch(() => {});
+    const tryPlay = () => v.play().catch(() => {});
+    v.addEventListener('canplay', tryPlay, { once: true });
+    tryPlay();
     $('#skAwakenedCap').textContent = '特训三级（动态）';
   } else if (sk.awakenedType === 'none') {
     wrap.closest('figure').hidden = true;
