@@ -58,5 +58,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/lilja_hakusen/awakened.mp4",
     "poster": "img/skins/lilja_hakusen/poster.jpg"
+  },
+  {
+    "id": "china_wonder",
+    "idol": "china",
+    "name": "Wonder Scale",
+    "nameZh": "奇迹音阶",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/china_wonder/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/china_wonder/awakened.mp4",
+    "poster": "img/skins/china_wonder/poster.jpg"
   }
 ]
