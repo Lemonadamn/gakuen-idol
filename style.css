@@ -209,4 +209,4 @@ footer{
 @media (max-width:760px){
   .skinview-inner{padding-top:66px}
 }
-.skin-arts.single{grid-template-columns:1fr;max-width:520px}
+.skin-arts.single{grid-template-columns:1fr;max-width:520px;margin:0 auto}
