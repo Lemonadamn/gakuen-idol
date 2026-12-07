@@ -128,7 +128,7 @@ function renderSkinsFor(it) {
   grid.innerHTML = '';
   for (const sk of list) {
     const card = document.createElement('div');
-    card.className = 'skin-card';
+    card.className = 'skin-card rarity-' + String(sk.rarity || 'R').toLowerCase();
     card.innerHTML = `
       <img loading="lazy" src="${sk.poster || sk.base}" alt="${sk.name}">
       <div class="sc-meta">
