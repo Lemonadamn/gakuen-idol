@@ -8,6 +8,7 @@ let STYLES = {};
 let filter = 'all';
 let sortBy = 'order';
 let keyword = '';
+let depth = 0;              // 我们自己压入的历史层数
 
 const isStaff = it => Object.keys(it.profile || {}).length === 0;
 const num = (s, re) => { const m = String(s || '').match(re); return m ? +m[1] : 0; };
@@ -38,26 +39,16 @@ async function boot() {
     };
   });
   render();
-  const deep = new URLSearchParams(location.search).get('id');
-  const skinId = new URLSearchParams(location.search).get('skin');
-  if (deep) {
-    const hit = IDOLS.find(x => x.slug === deep);
-    if (hit) {
-      openSheet(hit);
-      if (skinId) {
-        const sk = SKINS.find(x => x.id === skinId);
-        if (sk) openSkin(sk, hit);
-      }
-    }
-  }
+  syncFromUrl();            // 深链接进入时不压历史，返回一次即离开
 }
 
+/* ── 名簿 ── */
 function matches(it) {
   if (filter === 'student' && isStaff(it)) return false;
   if (filter === 'staff' && !isStaff(it)) return false;
   if (!keyword) return true;
   const k = keyword.toLowerCase();
-  return [it.name, it.nameEn, it.cv, it.slug].some(v => String(v || '').toLowerCase().includes(k));
+  return [it.name, it.nameJp, it.nameEn, it.cv, it.slug].some(v => String(v || '').toLowerCase().includes(k));
 }
 
 function sortList(list) {
@@ -89,8 +80,8 @@ function render() {
   }
 }
 
-function openSheet(it) {
-  const sheet = $('#sheet');
+/* ── 人物页 ── */
+function openSheet(it, push = true) {
   $('#dEn').hidden = true;
   $('#dName').textContent = it.name;
   $('#dCv').textContent = it.cv ? `CV：${it.cv}` : '';
@@ -117,36 +108,17 @@ function openSheet(it) {
   }
 
   $('#dOfficial').href = it.url;
-
   renderSkinsFor(it);
-  sheet.classList.add('show');
-  sheet.setAttribute('aria-hidden', 'false');
+
+  $('#sheet').classList.add('show');
+  $('#sheet').setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-  history.replaceState(null, '', '?id=' + it.slug);
+
+  if (push) {
+    history.pushState({ view: 'idol', id: it.slug }, '', '?id=' + it.slug);
+    depth++;
+  }
 }
-
-function closeSheet() {
-  $('#sheet').classList.remove('show');
-  $('#sheet').setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  history.replaceState(null, '', location.pathname);
-}
-
-$('#sheetClose').onclick = closeSheet;
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-
-$('#chips').onclick = e => {
-  const b = e.target.closest('.chip');
-  if (!b) return;
-  [...document.querySelectorAll('.chip')].forEach(c => c.classList.toggle('on', c === b));
-  filter = b.dataset.filter;
-  render();
-};
-
-$('#sort').onchange = e => { sortBy = e.target.value; render(); };
-$('#q').oninput = e => { keyword = e.target.value.trim(); render(); };
-
-boot();
 
 /* ── 皮肤 ── */
 function renderSkinsFor(it) {
@@ -168,8 +140,7 @@ function renderSkinsFor(it) {
   }
 }
 
-function openSkin(sk, it) {
-  document.title = 'opening ' + (sk && sk.id);
+function openSkin(sk, it, push = true) {
   const st = STYLES[sk.style] || {};
   $('#skRarity').textContent = sk.rarity || '';
   $('#skName').textContent = sk.nameZh ? `${sk.name}（${sk.nameZh}）` : (sk.name || '');
@@ -204,15 +175,67 @@ function openSkin(sk, it) {
   $('#skinView').classList.add('show');
   $('#skinView').setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+
+  if (push) {
+    history.pushState({ view: 'skin', id: sk.id, idol: sk.idol }, '', `?id=${sk.idol}&skin=${sk.id}`);
+    depth++;
+  }
 }
 
-function closeSkin() {
-  const v = $('#skinView');
-  v.classList.remove('show');
-  v.setAttribute('aria-hidden', 'true');
-  const vid = v.querySelector('video');
-  if (vid) vid.pause();
-  document.body.style.overflow = $('#sheet').classList.contains('show') ? 'hidden' : '';
+/* ── 显示层同步 ── */
+function hideAll() {
+  $('#sheet').classList.remove('show');
+  $('#sheet').setAttribute('aria-hidden', 'true');
+  $('#skinView').classList.remove('show');
+  $('#skinView').setAttribute('aria-hidden', 'true');
+  const v = $('#skinView').querySelector('video');
+  if (v) v.pause();
+  document.body.style.overflow = '';
 }
 
-$('#skinClose').onclick = closeSkin;
+function syncFromUrl() {
+  const p = new URLSearchParams(location.search);
+  const id = p.get('id');
+  const sid = p.get('skin');
+  hideAll();
+  if (!id) return;
+  const it = IDOLS.find(x => x.slug === id);
+  if (!it) return;
+  openSheet(it, false);
+  if (sid) {
+    const sk = SKINS.find(x => x.id === sid);
+    if (sk) openSkin(sk, it, false);
+  }
+}
+
+function goBack() {
+  if (depth > 0) history.back();
+  else hideAll();
+}
+
+window.addEventListener('popstate', () => {
+  depth = Math.max(0, depth - 1);
+  syncFromUrl();
+});
+
+$('#sheetClose').onclick = goBack;
+$('#sheetBack').onclick = goBack;
+$('#skinClose').onclick = goBack;
+$('#skinBack').onclick = goBack;
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') goBack();
+});
+
+$('#chips').onclick = e => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  [...document.querySelectorAll('.chip')].forEach(c => c.classList.toggle('on', c === b));
+  filter = b.dataset.filter;
+  render();
+};
+
+$('#sort').onchange = e => { sortBy = e.target.value; render(); };
+$('#q').oninput = e => { keyword = e.target.value.trim(); render(); };
+
+boot();
