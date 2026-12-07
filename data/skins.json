@@ -634,5 +634,27 @@
     "base": "img/skins/ume_hajime/base.webp",
     "awakenedType": "image",
     "awakened": "img/skins/ume_hajime/awakened.webp"
+  },
+  {
+    "id": "temari_ippiki",
+    "idol": "temari",
+    "name": "一匹狼",
+    "nameZh": "独狼",
+    "rarity": "SR",
+    "style": "sense",
+    "base": "img/skins/temari_ippiki/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/temari_ippiki/awakened.webp"
+  },
+  {
+    "id": "kotone_kawaii",
+    "idol": "kotone",
+    "name": "カワイイ♡はじめました",
+    "nameZh": "我开始变可爱了♡",
+    "rarity": "SR",
+    "style": "logic",
+    "base": "img/skins/kotone_kawaii/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/kotone_kawaii/awakened.webp"
   }
 ]
