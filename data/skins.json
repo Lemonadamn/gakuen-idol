@@ -962,5 +962,25 @@
     "style": "sense",
     "base": "img/skins/sumika_gakuen/base.webp",
     "awakenedType": "none"
+  },
+  {
+    "id": "hiro_gakuen",
+    "idol": "hiro",
+    "name": "学園生活",
+    "nameZh": "学园生活",
+    "rarity": "R",
+    "style": "logic",
+    "base": "img/skins/hiro_gakuen/base.webp",
+    "awakenedType": "none"
+  },
+  {
+    "id": "rinami_gakuen",
+    "idol": "rinami",
+    "name": "学園生活",
+    "nameZh": "学园生活",
+    "rarity": "R",
+    "style": "sense",
+    "base": "img/skins/rinami_gakuen/base.webp",
+    "awakenedType": "none"
   }
 ]
