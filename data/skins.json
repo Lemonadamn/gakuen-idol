@@ -392,5 +392,17 @@
     "base": "img/skins/misuzu_endless/base.webp",
     "awakenedType": "image",
     "awakened": "img/skins/misuzu_endless/awakened.webp"
+  },
+  {
+    "id": "ume_endless",
+    "idol": "ume",
+    "name": "ENDLESS DANCE",
+    "nameZh": "无尽之舞",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/ume_endless/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/ume_endless/awakened.mp4",
+    "poster": "img/skins/ume_endless/poster.jpg"
   }
 ]
