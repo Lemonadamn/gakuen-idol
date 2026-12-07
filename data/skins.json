@@ -463,5 +463,17 @@
     "base": "img/skins/saki_gamushara/base.webp",
     "awakenedType": "image",
     "awakened": "img/skins/saki_gamushara/awakened.webp"
+  },
+  {
+    "id": "rinami_ubu",
+    "idol": "rinami",
+    "name": "36℃ U・B・U",
+    "nameZh": "",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/rinami_ubu/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/rinami_ubu/awakened.mp4",
+    "poster": "img/skins/rinami_ubu/poster.jpg"
   }
 ]
