@@ -142,5 +142,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/kotone_yellow/awakened.mp4",
     "poster": "img/skins/kotone_yellow/poster.jpg"
+  },
+  {
+    "id": "saki_boomboom",
+    "idol": "saki",
+    "name": "Boom Boom Pow",
+    "nameZh": "蹦蹦砰",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/saki_boomboom/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/saki_boomboom/awakened.mp4",
+    "poster": "img/skins/saki_boomboom/poster.jpg"
   }
 ]
