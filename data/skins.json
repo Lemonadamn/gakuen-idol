@@ -106,5 +106,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/rinami_clumsy/awakened.mp4",
     "poster": "img/skins/rinami_clumsy/poster.jpg"
+  },
+  {
+    "id": "temari_ivy",
+    "idol": "temari",
+    "name": "アイヴィ",
+    "nameZh": "常春藤",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/temari_ivy/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/temari_ivy/awakened.mp4",
+    "poster": "img/skins/temari_ivy/poster.jpg"
   }
 ]
