@@ -166,5 +166,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/hiro_contrast/awakened.mp4",
     "poster": "img/skins/hiro_contrast/poster.jpg"
+  },
+  {
+    "id": "china_step",
+    "idol": "china",
+    "name": "日々、発見的ステップ！",
+    "nameZh": "日日，发现性的一步",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/china_step/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/china_step/awakened.mp4",
+    "poster": "img/skins/china_step/poster.jpg"
   }
 ]
