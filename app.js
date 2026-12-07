@@ -168,6 +168,7 @@ function openSkin(sk, it, push = true) {
     $('#skAwakenedCap').textContent = '特训三级（动态）';
   } else if (sk.awakenedType === 'none') {
     wrap.closest('figure').hidden = true;
+    document.querySelector('.skin-arts figure figcaption').textContent = '立绘';
     document.querySelector('.skin-arts').classList.add('single');
   } else {
     const img = document.createElement('img');
