@@ -752,5 +752,35 @@
     "style": "logic",
     "base": "img/skins/sena_jinjin/base.webp",
     "awakenedType": "none"
+  },
+  {
+    "id": "misuzu_jinjin",
+    "idol": "misuzu",
+    "name": "初陣",
+    "nameZh": "初次上阵",
+    "rarity": "R",
+    "style": "logic",
+    "base": "img/skins/misuzu_jinjin/base.webp",
+    "awakenedType": "none"
+  },
+  {
+    "id": "ume_jinjin",
+    "idol": "ume",
+    "name": "初陣",
+    "nameZh": "初次上阵",
+    "rarity": "R",
+    "style": "sense",
+    "base": "img/skins/ume_jinjin/base.webp",
+    "awakenedType": "none"
+  },
+  {
+    "id": "misuzu_gakuen",
+    "idol": "misuzu",
+    "name": "学園生活",
+    "nameZh": "学园生活",
+    "rarity": "R",
+    "style": "anomaly",
+    "base": "img/skins/misuzu_gakuen/base.webp",
+    "awakenedType": "none"
   }
 ]
