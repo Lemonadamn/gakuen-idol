@@ -678,5 +678,27 @@
     "base": "img/skins/lilja_ippo/base.webp",
     "awakenedType": "image",
     "awakened": "img/skins/lilja_ippo/awakened.webp"
+  },
+  {
+    "id": "china_munewohate",
+    "idol": "china",
+    "name": "胸を張って一歩ずつ",
+    "nameZh": "挺起胸膛，一步一步",
+    "rarity": "SR",
+    "style": "logic",
+    "base": "img/skins/china_munewohate/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/china_munewohate/awakened.webp"
+  },
+  {
+    "id": "sumika_restart",
+    "idol": "sumika",
+    "name": "夢へのリスタート",
+    "nameZh": "向梦想重新出发",
+    "rarity": "SR",
+    "style": "sense",
+    "base": "img/skins/sumika_restart/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/sumika_restart/awakened.webp"
   }
 ]
