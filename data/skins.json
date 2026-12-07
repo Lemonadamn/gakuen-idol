@@ -298,5 +298,29 @@
     "awakenedType": "video",
     "awakened": "img/skins/misuzu_tsukinokame/awakened.mp4",
     "poster": "img/skins/misuzu_tsukinokame/poster.jpg"
+  },
+  {
+    "id": "tsubame_unbalance",
+    "idol": "tsubame",
+    "name": "アンバランス",
+    "nameZh": "失衡",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/tsubame_unbalance/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/tsubame_unbalance/awakened.mp4",
+    "poster": "img/skins/tsubame_unbalance/poster.jpg"
+  },
+  {
+    "id": "mao_unbalance",
+    "idol": "mao",
+    "name": "アンバランス",
+    "nameZh": "失衡",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/mao_unbalance/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/mao_unbalance/awakened.mp4",
+    "poster": "img/skins/mao_unbalance/poster.jpg"
   }
 ]
