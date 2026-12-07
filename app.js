@@ -130,7 +130,7 @@ function renderSkinsFor(it) {
     const card = document.createElement('div');
     card.className = 'skin-card rarity-' + String(sk.rarity || 'R').toLowerCase();
     card.innerHTML = `
-      <img loading="lazy" src="${sk.poster || sk.base}" alt="${sk.name}">
+      <img src="${sk.base}" alt="${sk.name}">
       <div class="sc-meta">
         <div class="sc-rarity">${sk.rarity}</div>
         <div>${sk.name}</div>
