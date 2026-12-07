@@ -322,5 +322,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/mao_unbalance/awakened.mp4",
     "poster": "img/skins/mao_unbalance/poster.jpg"
+  },
+  {
+    "id": "lilja_atmosphere",
+    "idol": "lilja",
+    "name": "Atmosphere",
+    "nameZh": "氛围",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/lilja_atmosphere/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/lilja_atmosphere/awakened.mp4",
+    "poster": "img/skins/lilja_atmosphere/poster.jpg"
   }
 ]
