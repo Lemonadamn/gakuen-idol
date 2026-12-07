@@ -1,0 +1,442 @@
+[
+  {
+    "slug": "saki",
+    "url": "https://gakuen.idolmaster-official.jp/idol/",
+    "nameJp": "花海 咲季",
+    "nameEn": "Saki Hanami",
+    "cv": "長月 あおい",
+    "quote": "わたしは勝負が好き！勝つのが好き！負けるのがだ～いッキラい！！",
+    "profile": {
+      "年齢": "16歳",
+      "血液型": "A型",
+      "誕生日": "4月2日",
+      "星座": "おひつじ座",
+      "身長": "152cm",
+      "体重": "45kg",
+      "スリーサイズ": "84/55/80",
+      "利き手": "左",
+      "出身地": "愛知県",
+      "趣味": "勝負ごと全般",
+      "特技": "運動全般、家事全般、マッサージ"
+    },
+    "desc": "入学試験首席の新入生。勝ち気で負けず嫌いな元アスリート。幼少時から物覚えが良く、なにをやらせても上手にこなす神童だった。妹の花海佑芽とは大の仲良しで、様々なスポーツで競い合ってきたライバル同士でもある。佑芽の才能を誰よりも高く評価し、恐れている。",
+    "pv": "H_f_SZ-I0C4",
+    "imgs": {
+      "bg": "img/saki/bg.jpg",
+      "art": "img/saki/art.png",
+      "artPc": "img/saki/artPc.png",
+      "thumb": "img/saki/thumb.png"
+    }
+  },
+  {
+    "slug": "temari",
+    "url": "https://gakuen.idolmaster-official.jp/idol/temari/",
+    "nameJp": "月村 手毬",
+    "nameEn": "Temari Tsukimura",
+    "cv": "小鹿 なお",
+    "quote": "夢？いいえ、必ず達成する目標です。",
+    "profile": {
+      "年齢": "15歳",
+      "血液型": "AB型",
+      "誕生日": "6月3日",
+      "星座": "ふたご座",
+      "身長": "162cm",
+      "体重": "51kg",
+      "スリーサイズ": "82/58/86",
+      "利き手": "右",
+      "出身地": "京都府",
+      "趣味": "美味しいものを食べること（封印中）",
+      "特技": "歌"
+    },
+    "desc": "中等部ナンバーワンアイドルと呼ばれていた元エリート。クールでストイックな皮肉屋と思いきや、甘えん坊で怠け者なトラブルメーカーでもある。二面性のある少女。嫌いな自分と決別し、自分自身を好きでいるために、トップアイドルを目指している。",
+    "pv": "8LNUGiOppTo",
+    "imgs": {
+      "bg": "img/temari/bg.jpg",
+      "art": "img/temari/art.png",
+      "artPc": "img/temari/artPc.png",
+      "thumb": "img/temari/thumb.png"
+    }
+  },
+  {
+    "slug": "kotone",
+    "url": "https://gakuen.idolmaster-official.jp/idol/kotone/",
+    "nameJp": "藤田 ことね",
+    "nameEn": "Kotone Fujita",
+    "cv": "飯田 ヒカル",
+    "quote": "褒められるのが好き！褒めてくれる人が好きっ！ファンのみんなが、だぁ～い好きっ♪",
+    "profile": {
+      "年齢": "15歳",
+      "血液型": "O型",
+      "誕生日": "4月29日",
+      "星座": "おうし座",
+      "身長": "156cm",
+      "体重": "40kg",
+      "スリーサイズ": "75/55/75",
+      "利き手": "右",
+      "出身地": "埼玉県",
+      "趣味": "お金を稼ぐこと",
+      "特技": "ダンス、人の顔と名前を覚えること"
+    },
+    "desc": "「お金を稼げるアイドル」を夢見る、がめつい女の子。人生一発逆転の手段としてアイドルを目指している。成績が悪く自己評価が低いが、可愛い顔には自信アリ。なぜか過大評価してくる生徒会長・星南のことがちょっぴり苦手。",
+    "pv": "xmbEVQnIKjs",
+    "imgs": {
+      "bg": "img/kotone/bg.jpg",
+      "art": "img/kotone/art.png",
+      "artPc": "img/kotone/artPc.png",
+      "thumb": "img/kotone/thumb.png"
+    }
+  },
+  {
+    "slug": "mao",
+    "url": "https://gakuen.idolmaster-official.jp/idol/mao/",
+    "nameJp": "有村 麻央",
+    "nameEn": "Mao Arimura",
+    "cv": "七瀬 つむぎ",
+    "quote": "――『可愛い』からこそ『かっこいい』。ボクらしくやってみますよ。",
+    "profile": {
+      "年齢": "17歳",
+      "血液型": "A型",
+      "誕生日": "1月18日",
+      "星座": "やぎ座",
+      "身長": "157cm",
+      "体重": "46kg",
+      "スリーサイズ": "85/53/85",
+      "利き手": "右",
+      "出身地": "兵庫県",
+      "趣味": "他人の面倒を見ること、観劇",
+      "特技": "格闘技、手先が器用"
+    },
+    "desc": "カッコいいアイドルを目指す3年生の女の子。初星学園アイドル科の寮の寮長をしており面倒見がよい。後輩達からは小さな王子様（リトルプリンス）として慕われている。幼い頃から歌劇のスターに憧れ、子役として活躍していた過去を持つ。",
+    "pv": "SF5_pCD0owM",
+    "imgs": {
+      "bg": "img/mao/bg.jpg",
+      "art": "img/mao/art.png",
+      "artPc": "img/mao/artPc.png",
+      "thumb": "img/mao/thumb.png"
+    }
+  },
+  {
+    "slug": "lilja",
+    "url": "https://gakuen.idolmaster-official.jp/idol/lilja/",
+    "nameJp": "葛城 リーリヤ",
+    "nameEn": "Lilja Katsuragi",
+    "cv": "花岩 香奈",
+    "quote": "わたしなんか……とは、思うんです。だけど、この夢は、必ず叶えます。",
+    "profile": {
+      "年齢": "15歳",
+      "血液型": "B型",
+      "誕生日": "7月24日",
+      "星座": "しし座",
+      "身長": "161cm",
+      "体重": "43kg",
+      "スリーサイズ": "82/53/80",
+      "利き手": "右",
+      "出身地": "スウェーデン",
+      "趣味": "お菓子作り、日本のアニメ",
+      "特技": "お菓子作り、ゲーム"
+    },
+    "desc": "海外出身の新入生。歌やダンスの経験はなく、いつも自信がなさそうに縮こまっている。才能があるようには見えないが、アイドルへの憧れは本物で、相当な努力家。親友の清夏とは、一緒にステージに立つ約束をしている。",
+    "pv": "B48Uw59-2ZQ",
+    "imgs": {
+      "bg": "img/lilja/bg.jpg",
+      "art": "img/lilja/art.png",
+      "artPc": "img/lilja/artPc.png",
+      "thumb": "img/lilja/thumb.png"
+    }
+  },
+  {
+    "slug": "china",
+    "url": "https://gakuen.idolmaster-official.jp/idol/china/",
+    "nameJp": "倉本 千奈",
+    "nameEn": "China Kuramoto",
+    "cv": "伊藤 舞音",
+    "quote": "アイドルとしての実力？もちろんぶっちぎりで最下位ですわっ！",
+    "profile": {
+      "年齢": "15歳",
+      "血液型": "O型",
+      "誕生日": "8月1日",
+      "星座": "しし座",
+      "身長": "148cm",
+      "体重": "43kg",
+      "スリーサイズ": "73/56/73",
+      "利き手": "右",
+      "出身地": "神奈川県",
+      "趣味": "お絵描き",
+      "特技": "元気なあいさつ、動物に好かれること"
+    },
+    "desc": "甘やかされて育った生粋のお嬢様。天真爛漫な女の子。「立派なアイドル」を夢見て初星学園に入学した。その実力は、本人いわく「全校生徒の中で最下位ですわ！」とのこと。",
+    "pv": "wEe9wmjZ4ek",
+    "imgs": {
+      "bg": "img/china/bg.jpg",
+      "art": "img/china/art.png",
+      "artPc": "img/china/artPc.png",
+      "thumb": "img/china/thumb.png"
+    }
+  },
+  {
+    "slug": "sumika",
+    "url": "https://gakuen.idolmaster-official.jp/idol/sumika/",
+    "nameJp": "紫雲 清夏",
+    "nameEn": "Sumika Shiun",
+    "cv": "湊 みや",
+    "quote": "あたしが本気で踊るとこ、見せたげる♪",
+    "profile": {
+      "年齢": "15歳",
+      "血液型": "O型",
+      "誕生日": "11月11日",
+      "星座": "さそり座",
+      "身長": "168cm",
+      "体重": "54kg",
+      "スリーサイズ": "89/58/85",
+      "利き手": "左",
+      "出身地": "北海道",
+      "趣味": "カラオケ、SNS",
+      "特技": "身体が柔らかい"
+    },
+    "desc": "授業やレッスンをサボる不真面目なギャル。おちゃらけた態度ではあるが、元気で明るく、誰とでも仲良くなれる気質は彼女の魅力だ。入学前にはバレエで世界に羽ばたいた実績もあり、期待されていたものの、当人にやる気はない。懸命にアイドルを目指している親友のリーリヤを応援している。",
+    "pv": "bBEiYO6Td5A",
+    "imgs": {
+      "bg": "img/sumika/bg.jpg",
+      "art": "img/sumika/art.png",
+      "artPc": "img/sumika/artPc.png",
+      "thumb": "img/sumika/thumb.png"
+    }
+  },
+  {
+    "slug": "hiro",
+    "url": "https://gakuen.idolmaster-official.jp/idol/hiro/",
+    "nameJp": "篠澤 広",
+    "nameEn": "Hiro Shinosawa",
+    "cv": "川村 玲奈",
+    "quote": "プロデューサーはひどい。鬼。悪魔。そういうところが……すき。",
+    "profile": {
+      "年齢": "15歳",
+      "血液型": "AB型",
+      "誕生日": "12月21日",
+      "星座": "いて座",
+      "身長": "159cm",
+      "体重": "41kg",
+      "スリーサイズ": "72/54/76",
+      "利き手": "左",
+      "出身地": "秋田県",
+      "趣味": "苦手分野に挑戦すること、観葉植物を育てること",
+      "特技": "学業全般、物理、数学、パズル"
+    },
+    "desc": "ミステリアスな雰囲気漂う天才少女。簡単で退屈すぎる日々を厭い、苦手分野に挑戦すべく初星学園に入学した。「辛く苦しいレッスン」や「うまくいかないこと」に喜びを感じる変人。アイドルを目指した理由は「いちばんわたしに向いてなさそうだから」。",
+    "pv": "8ol7-APhqFY",
+    "imgs": {
+      "bg": "img/hiro/bg.jpg",
+      "art": "img/hiro/art.png",
+      "artPc": "img/hiro/artPc.png",
+      "thumb": "img/hiro/thumb.png"
+    }
+  },
+  {
+    "slug": "rinami",
+    "url": "https://gakuen.idolmaster-official.jp/idol/rinami/",
+    "nameJp": "姫崎 莉波",
+    "nameEn": "Rinami Himesaki",
+    "cv": "薄井 友里",
+    "quote": "ほら、ネクタイが曲がってるよ。――うん、これでよし。",
+    "profile": {
+      "年齢": "17歳",
+      "血液型": "A型",
+      "誕生日": "3月5日",
+      "星座": "うお座",
+      "身長": "166cm",
+      "体重": "56kg",
+      "スリーサイズ": "90/59/93",
+      "利き手": "右",
+      "出身地": "福岡県",
+      "趣味": "カフェ巡り、コスメ集め",
+      "特技": "料理、裁縫・手芸"
+    },
+    "desc": "大人びた雰囲気のある3年生。しっかりもので優しく、面倒見のいい寮のみんなのお姉さん。過去にユニットに所属していたこともあるが、結果は振るわなかった。生徒会に所属しており、書記を務めている。",
+    "pv": "zsIi7tUNemQ",
+    "imgs": {
+      "bg": "img/rinami/bg.jpg",
+      "art": "img/rinami/art.png",
+      "artPc": "img/rinami/artPc.png",
+      "thumb": "img/rinami/thumb.png"
+    }
+  },
+  {
+    "slug": "ume",
+    "url": "https://gakuen.idolmaster-official.jp/idol/ume/",
+    "nameJp": "花海 佑芽",
+    "nameEn": "Ume Hanami",
+    "cv": "松田 彩音",
+    "quote": "あたしの夢は、お姉ちゃんに勝つことです！",
+    "profile": {
+      "年齢": "15歳",
+      "血液型": "AB型",
+      "誕生日": "4月1日",
+      "星座": "おひつじ座",
+      "身長": "158cm",
+      "体重": "50kg",
+      "スリーサイズ": "91/60/85",
+      "利き手": "右",
+      "出身地": "愛知県",
+      "趣味": "お姉ちゃんとの勝負",
+      "特技": "スポーツ全般、マッサージ"
+    },
+    "desc": "補欠入学の新入生。元気いっぱい、身体能力抜群の元アスリート。 姉である咲季のことが大大大大大好きで、心から尊敬し、ライバル視し、最大の目標としている。 咲季の献身的なサポートによって、アイドルの才能を開花させていく。",
+    "pv": "vjakZvd0feU",
+    "imgs": {
+      "bg": "img/ume/bg.jpg",
+      "art": "img/ume/art.png",
+      "artPc": "img/ume/artPc.png",
+      "thumb": "img/ume/thumb.png"
+    }
+  },
+  {
+    "slug": "misuzu",
+    "url": "https://gakuen.idolmaster-official.jp/idol/misuzu/",
+    "nameJp": "秦谷 美鈴",
+    "nameEn": "Misuzu Hataya",
+    "cv": "春咲 暖",
+    "quote": "……いい日差し。こちらで休んでいきませんか。",
+    "profile": {
+      "年齢": "15歳",
+      "血液型": "B型",
+      "誕生日": "2月6日",
+      "星座": "みずがめ座",
+      "身長": "160cm",
+      "体重": "42kg",
+      "スリーサイズ": "73/54/74",
+      "利き手": "右",
+      "出身地": "京都府",
+      "趣味": "お昼寝、お散歩",
+      "特技": "料理、生け花、体内時計が正確"
+    },
+    "desc": "のんびりマイペースな女の子。自分にも他人にも優しく甘い。他者のお世話をしたり、甘やかしたりするのが大好き。甘えん坊な親友を、妹や娘のように慈しみ、大切にしている。",
+    "pv": "I0GuKxzBy40",
+    "imgs": {
+      "bg": "img/misuzu/bg.jpg",
+      "art": "img/misuzu/art.png",
+      "artPc": "img/misuzu/artPc.png",
+      "thumb": "img/misuzu/thumb.png"
+    }
+  },
+  {
+    "slug": "sena",
+    "url": "https://gakuen.idolmaster-official.jp/idol/sena/",
+    "nameJp": "十王 星南",
+    "nameEn": "Sena Juo",
+    "cv": "陽高 真白",
+    "quote": "初星学園高等部生徒会長。――十王星南よ。",
+    "profile": {
+      "年齢": "17歳",
+      "血液型": "A型",
+      "誕生日": "12月7日",
+      "星座": "いて座",
+      "身長": "170cm",
+      "体重": "54kg",
+      "スリーサイズ": "88/56/86",
+      "利き手": "両",
+      "出身地": "東京都",
+      "趣味": "レッスン、才能のあるアイドルを見つけること",
+      "特技": "アイドルの才能を見抜くこと"
+    },
+    "desc": "初星学園の生徒会長。「学園一のアイドル」と呼ばれ、多くの生徒たちから慕われている。 学園長の孫娘で、幼少時からアイドルのエリート教育を受けて育った。 「アイドルの才能を見抜く」特技があり、ことねを一目で気に入るが、なぜか距離を置かれてしまう。",
+    "pv": "CROgU1ZNwW0",
+    "imgs": {
+      "bg": "img/sena/bg.jpg",
+      "art": "img/sena/art.png",
+      "artPc": "img/sena/artPc.png",
+      "thumb": "img/sena/thumb.png"
+    }
+  },
+  {
+    "slug": "tsubame",
+    "url": "https://gakuen.idolmaster-official.jp/idol/tsubame/",
+    "nameJp": "雨夜 燕",
+    "nameEn": "Tsubame Amaya",
+    "cv": "天音 ゆかり",
+    "quote": "この私を並のアイドルと比べるな。私の敵は、あいつだけだ。",
+    "profile": {
+      "年齢": "17歳",
+      "血液型": "A型",
+      "誕生日": "5月20日",
+      "星座": "おうし座",
+      "身長": "169cm",
+      "体重": "51kg",
+      "スリーサイズ": "80/55/82",
+      "利き手": "右",
+      "出身地": "東京都",
+      "趣味": "書道、歴史（日本史）、読書",
+      "特技": "秘書技能全般、数学、書道"
+    },
+    "desc": "初星学園生徒会副会長。学園No.2のアイドル。実力相応のプライドを持ち、尊大な態度を取る。自分にも他人にも厳しいが、面倒見は良い。幼馴染の星南をライバル視しており、いずれ星南を超えて『一番星』になると公言している。",
+    "pv": "8Vvev_9bEm0",
+    "imgs": {
+      "bg": "img/tsubame/bg.jpg",
+      "art": "img/tsubame/art.png",
+      "artPc": "img/tsubame/artPc.png",
+      "thumb": "img/tsubame/thumb.png"
+    }
+  },
+  {
+    "slug": "kanae",
+    "url": "https://gakuen.idolmaster-official.jp/idol/kanae/",
+    "nameJp": "氷渡 香名江",
+    "nameEn": "Kanae Hiwatari",
+    "cv": "安倍 彩野夏",
+    "quote": "お嬢様の隣にいることが、いまの私で叶わぬのなら、私も変わらねばなりません。",
+    "profile": {
+      "年齢": "15歳",
+      "血液型": "A型",
+      "誕生日": "8月20日",
+      "星座": "しし座",
+      "身長": "165cm",
+      "体重": "50kg",
+      "スリーサイズ": "85/55/81",
+      "利き手": "右",
+      "出身地": "静岡県",
+      "趣味": "主のお世話、「倉本千奈ファンクラブ」の運営",
+      "特技": "家事全般、護身術、歴史の雑学"
+    },
+    "desc": "倉本家のメイドとして、倉本千奈の近侍を務める。真面目で献身的な努力家。主を中心に物事を考えており、自分自身の気持ちにはひどく鈍い。アイドルへの関心や素質を秘めているものの、本人はあくまで『お嬢様を支えるための研修』と考えている。",
+    "pv": "luYgCyAZyA4",
+    "imgs": {
+      "bg": "img/kanae/bg.jpg",
+      "art": "img/kanae/art.png",
+      "artPc": "img/kanae/artPc.png",
+      "thumb": "img/kanae/thumb.png"
+    }
+  },
+  {
+    "slug": "kunio",
+    "url": "https://gakuen.idolmaster-official.jp/idol/kunio/",
+    "nameJp": "十王 邦夫",
+    "nameEn": "Kunio Juo",
+    "cv": "大塚 明夫",
+    "quote": "",
+    "profile": {},
+    "desc": "初星学園 学園長",
+    "pv": "",
+    "imgs": {
+      "bg": "img/kunio/bg.jpg",
+      "art": "img/kunio/art.png",
+      "artPc": "img/kunio/artPc.png",
+      "thumb": "img/kunio/thumb.png"
+    }
+  },
+  {
+    "slug": "asari",
+    "url": "https://gakuen.idolmaster-official.jp/idol/asari/",
+    "nameJp": "根緒 亜紗里",
+    "nameEn": "Asari Neo",
+    "cv": "古賀 葵",
+    "quote": "",
+    "profile": {},
+    "desc": "きさくで優しい担任の先生",
+    "pv": "",
+    "imgs": {
+      "bg": "img/asari/bg.jpg",
+      "art": "img/asari/art.png",
+      "artPc": "img/asari/artPc.png",
+      "thumb": "img/asari/thumb.png"
+    }
+  }
+]
