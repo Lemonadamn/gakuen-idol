@@ -700,5 +700,27 @@
     "base": "img/skins/sumika_restart/base.webp",
     "awakenedType": "image",
     "awakened": "img/skins/sumika_restart/awakened.webp"
+  },
+  {
+    "id": "hiro_muitenai",
+    "idol": "hiro",
+    "name": "一番向いてないこと",
+    "nameZh": "最不适合我的事",
+    "rarity": "SR",
+    "style": "logic",
+    "base": "img/skins/hiro_muitenai/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/hiro_muitenai/awakened.webp"
+  },
+  {
+    "id": "rinami_watashirashisa",
+    "idol": "rinami",
+    "name": "『私らしさ』のはじまり",
+    "nameZh": "『我自己的样子』的开始",
+    "rarity": "SR",
+    "style": "sense",
+    "base": "img/skins/rinami_watashirashisa/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/rinami_watashirashisa/awakened.webp"
   }
 ]
