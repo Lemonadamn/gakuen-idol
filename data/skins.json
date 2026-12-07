@@ -345,5 +345,17 @@
     "base": "img/skins/lilja_sakura/base.webp",
     "awakenedType": "image",
     "awakened": "img/skins/lilja_sakura/awakened.webp"
+  },
+  {
+    "id": "kotone_iris",
+    "idol": "kotone",
+    "name": "雨上がりのアイリス",
+    "nameZh": "雨后的鸢尾花",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/kotone_iris/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/kotone_iris/awakened.mp4",
+    "poster": "img/skins/kotone_iris/poster.jpg"
   }
 ]
