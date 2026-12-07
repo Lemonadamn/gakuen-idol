@@ -202,5 +202,29 @@
     "awakenedType": "video",
     "awakened": "img/skins/china_onsen/awakened.mp4",
     "poster": "img/skins/china_onsen/poster.jpg"
+  },
+  {
+    "id": "mao_feeljewel",
+    "idol": "mao",
+    "name": "Feel Jewel Dream",
+    "nameZh": "感受宝石之梦",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/mao_feeljewel/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/mao_feeljewel/awakened.mp4",
+    "poster": "img/skins/mao_feeljewel/poster.jpg"
+  },
+  {
+    "id": "rinami_luv",
+    "idol": "rinami",
+    "name": "L.U.V",
+    "nameZh": "爱",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/rinami_luv/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/rinami_luv/awakened.mp4",
+    "poster": "img/skins/rinami_luv/poster.jpg"
   }
 ]
