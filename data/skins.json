@@ -82,5 +82,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/sumika_tame/awakened.mp4",
     "poster": "img/skins/sumika_tame/poster.jpg"
+  },
+  {
+    "id": "hiro_koukei",
+    "idol": "hiro",
+    "name": "光景",
+    "nameZh": "景象",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/hiro_koukei/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/hiro_koukei/awakened.mp4",
+    "poster": "img/skins/hiro_koukei/poster.jpg"
   }
 ]
