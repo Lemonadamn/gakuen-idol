@@ -369,5 +369,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/kotone_jikokoutei/awakened.mp4",
     "poster": "img/skins/kotone_jikokoutei/poster.jpg"
+  },
+  {
+    "id": "sumika_tokimeki",
+    "idol": "sumika",
+    "name": "ときめきエモーション",
+    "nameZh": "心动情感",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/sumika_tokimeki/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/sumika_tokimeki/awakened.mp4",
+    "poster": "img/skins/sumika_tokimeki/poster.jpg"
   }
 ]
