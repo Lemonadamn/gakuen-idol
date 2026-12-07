@@ -46,5 +46,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/mao_fluorite/awakened.mp4",
     "poster": "img/skins/mao_fluorite/poster.jpg"
+  },
+  {
+    "id": "lilja_hakusen",
+    "idol": "lilja",
+    "name": "白線",
+    "nameZh": "白线",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/lilja_hakusen/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/lilja_hakusen/awakened.mp4",
+    "poster": "img/skins/lilja_hakusen/poster.jpg"
   }
 ]
