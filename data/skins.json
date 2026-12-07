@@ -842,5 +842,35 @@
     "style": "sense",
     "base": "img/skins/china_shoshin/base.webp",
     "awakenedType": "none"
+  },
+  {
+    "id": "rinami_shoshin",
+    "idol": "rinami",
+    "name": "初心",
+    "nameZh": "初心",
+    "rarity": "R",
+    "style": "logic",
+    "base": "img/skins/rinami_shoshin/base.webp",
+    "awakenedType": "none"
+  },
+  {
+    "id": "saki_shosei",
+    "idol": "saki",
+    "name": "初声",
+    "nameZh": "初声",
+    "rarity": "R",
+    "style": "logic",
+    "base": "img/skins/saki_shosei/base.webp",
+    "awakenedType": "none"
+  },
+  {
+    "id": "temari_shosei",
+    "idol": "temari",
+    "name": "初声",
+    "nameZh": "初声",
+    "rarity": "R",
+    "style": "logic",
+    "base": "img/skins/temari_shosei/base.webp",
+    "awakenedType": "none"
   }
 ]
