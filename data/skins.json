@@ -812,5 +812,35 @@
     "style": "logic",
     "base": "img/skins/sumika_hatsukoi/base.webp",
     "awakenedType": "none"
+  },
+  {
+    "id": "hiro_hatsukoi",
+    "idol": "hiro",
+    "name": "初恋",
+    "nameZh": "初恋",
+    "rarity": "R",
+    "style": "sense",
+    "base": "img/skins/hiro_hatsukoi/base.webp",
+    "awakenedType": "none"
+  },
+  {
+    "id": "lilja_shoshin",
+    "idol": "lilja",
+    "name": "初心",
+    "nameZh": "初心",
+    "rarity": "R",
+    "style": "sense",
+    "base": "img/skins/lilja_shoshin/base.webp",
+    "awakenedType": "none"
+  },
+  {
+    "id": "china_shoshin",
+    "idol": "china",
+    "name": "初心",
+    "nameZh": "初心",
+    "rarity": "R",
+    "style": "sense",
+    "base": "img/skins/china_shoshin/base.webp",
+    "awakenedType": "none"
   }
 ]
