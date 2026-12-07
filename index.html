@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>初星学园 名簿 | 学园偶像大师 角色名簿</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="crest" aria-hidden="true">
+    <span class="ring"></span>
+    <span class="star">✦</span>
+  </div>
+  <div class="titles">
+    <h1>初星学园 名簿</h1>
+    <p>学园偶像大师 · 角色名簿</p>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="搜索姓名 / CV" autocomplete="off">
+  </div>
+</header>
+
+<nav class="filters" id="filters">
+  <div class="chips" id="chips">
+    <button class="chip on" data-filter="all">全部</button>
+    <button class="chip" data-filter="student">学生</button>
+    <button class="chip" data-filter="staff">教职员</button>
+  </div>
+  <div class="sort">
+    <label for="sort">排序</label>
+    <select id="sort">
+      <option value="order">名簿顺序</option>
+      <option value="birthday">生日</option>
+      <option value="height">身高</option>
+      <option value="age">年龄</option>
+    </select>
+  </div>
+</nav>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>没有找到符合条件的学生。</p>
+</main>
+
+<footer>
+  <p>本站为非官方粉丝向资料站，角色与图像版权归 ©Bandai Namco Entertainment Inc. 所有。</p>
+  <p>资料取自官方「学園名簿」：gakuen.idolmaster-official.jp</p>
+</footer>
+
+<!-- 详情 -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <button class="sheet-close" id="sheetClose" aria-label="关闭">✕</button>
+  <div class="sheet-inner">
+    <div class="sheet-art"><img id="dArt" src="" alt=""></div>
+    <div class="sheet-info">
+      <p class="d-en" id="dEn"></p>
+      <h2 class="d-name" id="dName"></h2>
+      <p class="d-cv" id="dCv"></p>
+      <p class="d-quote" id="dQuote"></p>
+      <dl class="d-profile" id="dProfile"></dl>
+      <p class="d-desc" id="dDesc"></p>
+      <p class="d-links">
+        <a id="dOfficial" href="#" target="_blank" rel="noopener">官方页面</a>
+      </p>
+
+      <section class="d-skins" id="dSkins" hidden>
+        <h3>皮肤</h3>
+        <div class="skin-grid" id="skinGrid"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- 皮肤详情 -->
+<div class="skinview" id="skinView" aria-hidden="true">
+  <button class="sheet-close" id="skinClose" aria-label="关闭">✕</button>
+  <div class="skinview-inner">
+    <header class="skin-head">
+      <div class="skin-head-top">
+        <span class="rarity" id="skRarity">SSR</span>
+        <span class="style-badge" id="skStyle"><img id="skStyleIcon" alt=""><b id="skStyleName"></b></span>
+      </div>
+      <h2 id="skName"></h2>
+      <p class="skin-idol" id="skIdol"></p>
+    </header>
+    <div class="skin-arts">
+      <figure>
+        <figcaption>初始立绘</figcaption>
+        <img id="skBase" alt="">
+      </figure>
+      <figure>
+        <figcaption id="skAwakenedCap">特训三级</figcaption>
+        <div id="skAwakenedWrap"></div>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
