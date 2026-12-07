@@ -590,5 +590,27 @@
     "base": "img/skins/mao_semiblue/base.webp",
     "awakenedType": "image",
     "awakened": "img/skins/mao_semiblue/awakened.webp"
+  },
+  {
+    "id": "tsubame_shoshi",
+    "idol": "tsubame",
+    "name": "初志貫徹",
+    "nameZh": "贯彻初衷",
+    "rarity": "SR",
+    "style": "logic",
+    "base": "img/skins/tsubame_shoshi/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/tsubame_shoshi/awakened.webp"
+  },
+  {
+    "id": "misuzu_yukkuri",
+    "idol": "misuzu",
+    "name": "ゆっくり、一歩ずつ",
+    "nameZh": "慢慢来，一步一步",
+    "rarity": "SR",
+    "style": "anomaly",
+    "base": "img/skins/misuzu_yukkuri/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/misuzu_yukkuri/awakened.webp"
   }
 ]
