@@ -20,10 +20,10 @@ function birthdayKey(p) {
 
 async function boot() {
   const [raw, zh, skins, styles] = await Promise.all([
-    fetch('data/idols.json').then(r => r.json()),
-    fetch('data/zh.json').then(r => r.json()),
-    fetch('data/skins.json').then(r => r.json()).catch(() => []),
-    fetch('data/styles.json').then(r => r.json()).catch(() => []),
+    fetch('data/idols.json', { cache: 'no-cache' }).then(r => r.json()),
+    fetch('data/zh.json', { cache: 'no-cache' }).then(r => r.json()),
+    fetch('data/skins.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []),
+    fetch('data/styles.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []),
   ]);
   SKINS = skins;
   STYLES = Object.fromEntries(styles.map(s => [s.id, s]));
