@@ -226,5 +226,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/rinami_luv/awakened.mp4",
     "poster": "img/skins/rinami_luv/poster.jpg"
+  },
+  {
+    "id": "saki_kokon",
+    "idol": "saki",
+    "name": "古今東西ちょちょいのちょい",
+    "nameZh": "古今东西，手到擒来",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/saki_kokon/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/saki_kokon/awakened.mp4",
+    "poster": "img/skins/saki_kokon/poster.jpg"
   }
 ]
