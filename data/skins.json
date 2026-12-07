@@ -521,5 +521,29 @@
     "awakenedType": "video",
     "awakened": "img/skins/china_yukidoke/awakened.mp4",
     "poster": "img/skins/china_yukidoke/poster.jpg"
+  },
+  {
+    "id": "rinami_millefeuille",
+    "idol": "rinami",
+    "name": "ハッピーミルフィーユ",
+    "nameZh": "快乐千层酥",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/rinami_millefeuille/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/rinami_millefeuille/awakened.mp4",
+    "poster": "img/skins/rinami_millefeuille/poster.jpg"
+  },
+  {
+    "id": "china_campus",
+    "idol": "china",
+    "name": "Campus mode!!",
+    "nameZh": "校园模式！！",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/china_campus/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/china_campus/awakened.mp4",
+    "poster": "img/skins/china_campus/poster.jpg"
   }
 ]
