@@ -210,3 +210,17 @@ footer{
   .skinview-inner{padding-top:66px}
 }
 .skin-arts.single{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+
+/* 皮肤卡片：按稀有度着色 */
+.skin-card.rarity-ssr{
+  background:linear-gradient(160deg,#f4e9ff 0%,#ffe7f1 55%,#fff2f7 100%);
+  border-color:#e8d6ef;
+}
+.skin-card.rarity-sr{
+  background:linear-gradient(160deg,#fff9da 0%,#fff2c4 60%,#fffbe8 100%);
+  border-color:#eee0b4;
+}
+.skin-card.rarity-r{background:var(--paper-2)}
+.skin-card.rarity-ssr .sc-rarity{color:#a855a8}
+.skin-card.rarity-sr .sc-rarity{color:#9a7b18}
+.skin-card.rarity-r .sc-rarity{color:#8b8f98}
