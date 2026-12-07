@@ -153,6 +153,8 @@ function openSkin(sk, it, push = true) {
 
   $('#skBase').src = sk.base;
 
+  document.querySelector('.skin-arts').classList.remove('single');
+  document.querySelectorAll('.skin-arts figure').forEach(f => f.hidden = false);
   const wrap = $('#skAwakenedWrap');
   wrap.innerHTML = '';
   if (sk.awakenedType === 'video' && sk.awakened) {
@@ -164,6 +166,9 @@ function openSkin(sk, it, push = true) {
     wrap.appendChild(v);
     v.play().catch(() => {});
     $('#skAwakenedCap').textContent = '特训三级（动态）';
+  } else if (sk.awakenedType === 'none') {
+    wrap.closest('figure').hidden = true;
+    document.querySelector('.skin-arts').classList.add('single');
   } else {
     const img = document.createElement('img');
     img.src = sk.awakened || sk.base;
