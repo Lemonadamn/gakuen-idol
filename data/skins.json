@@ -567,5 +567,28 @@
     "base": "img/skins/saki_kangiku/base.webp",
     "awakenedType": "image",
     "awakened": "img/skins/saki_kangiku/awakened.webp"
+  },
+  {
+    "id": "lilja_kangiku",
+    "idol": "lilja",
+    "name": "冠菊",
+    "nameZh": "",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/lilja_kangiku/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/lilja_kangiku/awakened.mp4",
+    "poster": "img/skins/lilja_kangiku/poster.jpg"
+  },
+  {
+    "id": "mao_semiblue",
+    "idol": "mao",
+    "name": "キミとセミブルー",
+    "nameZh": "与你共度的蝉蓝",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/mao_semiblue/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/mao_semiblue/awakened.webp"
   }
 ]
