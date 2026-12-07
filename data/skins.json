@@ -34,5 +34,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/kotone_sekaiichi/awakened.mp4",
     "poster": "img/skins/kotone_sekaiichi/poster.jpg"
+  },
+  {
+    "id": "mao_fluorite",
+    "idol": "mao",
+    "name": "Fluorite",
+    "nameZh": "萤石",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/mao_fluorite/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/mao_fluorite/awakened.mp4",
+    "poster": "img/skins/mao_fluorite/poster.jpg"
   }
 ]
