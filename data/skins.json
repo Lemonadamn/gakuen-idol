@@ -381,5 +381,16 @@
     "awakenedType": "video",
     "awakened": "img/skins/sumika_tokimeki/awakened.mp4",
     "poster": "img/skins/sumika_tokimeki/poster.jpg"
+  },
+  {
+    "id": "misuzu_endless",
+    "idol": "misuzu",
+    "name": "ENDLESS DANCE",
+    "nameZh": "无尽之舞",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/misuzu_endless/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/misuzu_endless/awakened.webp"
   }
 ]
