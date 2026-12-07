@@ -357,5 +357,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/kotone_iris/awakened.mp4",
     "poster": "img/skins/kotone_iris/poster.jpg"
+  },
+  {
+    "id": "kotone_jikokoutei",
+    "idol": "kotone",
+    "name": "自己肯定感爆上げ↑↑しゅきしゅきソング",
+    "nameZh": "自我肯定感爆棚↑↑喜欢你之歌",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/kotone_jikokoutei/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/kotone_jikokoutei/awakened.mp4",
+    "poster": "img/skins/kotone_jikokoutei/poster.jpg"
   }
 ]
