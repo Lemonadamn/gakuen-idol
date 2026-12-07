@@ -22,5 +22,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/temari_luna/awakened.mp4",
     "poster": "img/skins/temari_luna/poster.jpg"
+  },
+  {
+    "id": "kotone_sekaiichi",
+    "idol": "kotone",
+    "name": "世界一可愛い私",
+    "nameZh": "世界第一可爱的我",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/kotone_sekaiichi/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/kotone_sekaiichi/awakened.mp4",
+    "poster": "img/skins/kotone_sekaiichi/poster.jpg"
   }
 ]
