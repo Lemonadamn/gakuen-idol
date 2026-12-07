@@ -190,5 +190,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/rinami_onsen/awakened.mp4",
     "poster": "img/skins/rinami_onsen/poster.jpg"
+  },
+  {
+    "id": "china_onsen",
+    "idol": "china",
+    "name": "ようこそ初星温泉",
+    "nameZh": "欢迎来到初星温泉",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/china_onsen/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/china_onsen/awakened.mp4",
+    "poster": "img/skins/china_onsen/poster.jpg"
   }
 ]
