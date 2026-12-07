@@ -154,5 +154,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/saki_boomboom/awakened.mp4",
     "poster": "img/skins/saki_boomboom/poster.jpg"
+  },
+  {
+    "id": "hiro_contrast",
+    "idol": "hiro",
+    "name": "コントラスト",
+    "nameZh": "对比",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/hiro_contrast/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/hiro_contrast/awakened.mp4",
+    "poster": "img/skins/hiro_contrast/poster.jpg"
   }
 ]
