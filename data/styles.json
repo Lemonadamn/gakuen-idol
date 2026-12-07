@@ -1,3 +1,4 @@
 [
-  { "id": "sense", "nameJp": "センス", "nameZh": "感性", "icon": "img/style/sense.png" }
+  { "id": "sense", "nameJp": "センス", "nameZh": "感性", "icon": "img/style/sense.png" },
+  { "id": "logic", "nameJp": "ロジック", "nameZh": "逻辑", "icon": "img/style/logic.png" }
 ]
