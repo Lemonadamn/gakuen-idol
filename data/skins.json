@@ -274,5 +274,29 @@
     "awakenedType": "video",
     "awakened": "img/skins/lilja_kyokkou/awakened.mp4",
     "poster": "img/skins/lilja_kyokkou/poster.jpg"
+  },
+  {
+    "id": "sena_chant",
+    "idol": "sena",
+    "name": "Our Chant",
+    "nameZh": "我们的歌",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/sena_chant/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/sena_chant/awakened.mp4",
+    "poster": "img/skins/sena_chant/poster.jpg"
+  },
+  {
+    "id": "misuzu_tsukinokame",
+    "idol": "misuzu",
+    "name": "ツキノカメ",
+    "nameZh": "月之龟",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/misuzu_tsukinokame/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/misuzu_tsukinokame/awakened.mp4",
+    "poster": "img/skins/misuzu_tsukinokame/poster.jpg"
   }
 ]
