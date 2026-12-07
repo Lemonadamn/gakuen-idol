@@ -475,5 +475,28 @@
     "awakenedType": "video",
     "awakened": "img/skins/rinami_ubu/awakened.mp4",
     "poster": "img/skins/rinami_ubu/poster.jpg"
+  },
+  {
+    "id": "rinami_howling",
+    "idol": "rinami",
+    "name": "Howling over the World",
+    "nameZh": "向世界咆哮",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/rinami_howling/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/rinami_howling/awakened.webp"
+  },
+  {
+    "id": "saki_iris",
+    "idol": "saki",
+    "name": "雨上がりのアイリス",
+    "nameZh": "雨后的鸢尾花",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/saki_iris/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/saki_iris/awakened.mp4",
+    "poster": "img/skins/saki_iris/poster.jpg"
   }
 ]
