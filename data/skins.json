@@ -452,5 +452,16 @@
     "awakenedType": "video",
     "awakened": "img/skins/mao_mite/awakened.mp4",
     "poster": "img/skins/mao_mite/poster.jpg"
+  },
+  {
+    "id": "saki_gamushara",
+    "idol": "saki",
+    "name": "がむしゃらに行こう！",
+    "nameZh": "不顾一切地上吧！",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/saki_gamushara/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/saki_gamushara/awakened.webp"
   }
 ]
