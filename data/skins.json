@@ -1,0 +1,26 @@
+[
+  {
+    "id": "saki_fighting",
+    "idol": "saki",
+    "name": "Fighting My Way",
+    "nameZh": "以我自己的方式战斗",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/saki_fighting/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/saki_fighting/awakened.mp4",
+    "poster": "img/skins/saki_fighting/poster.jpg"
+  },
+  {
+    "id": "temari_luna",
+    "idol": "temari",
+    "name": "Luna say maybe",
+    "nameZh": "月亮说也许",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/temari_luna/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/temari_luna/awakened.mp4",
+    "poster": "img/skins/temari_luna/poster.jpg"
+  }
+]
