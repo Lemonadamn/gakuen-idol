@@ -56,8 +56,20 @@ function prefetchVideo(url) {
 }
 
 // 打开人物页后，按顺序把这个角色的视频逐个预热
+// 按网络状况限制预热数量，避免移动流量爆掉
+function prefetchBudget() {
+  const nav = navigator;
+  const conn = nav.connection || nav.mozConnection || nav.webkitConnection;
+  if (conn && conn.saveData) return 0;               // 省流模式：不预热
+  if (conn && /2g|slow-2g|3g/.test(conn.effectiveType || '')) return 1; // 慢网：只预热 1 个
+  return 3;                                          // WiFi / 4G：预热 3 个
+}
+
 function prefetchSkinsOf(it) {
-  const list = SKINS.filter(s => s.idol === it.slug && s.awakenedType === 'video' && s.awakened);
+  const budget = prefetchBudget();
+  if (budget <= 0) return;
+  const list = SKINS.filter(s => s.idol === it.slug && s.awakenedType === 'video' && s.awakened)
+    .slice(0, budget);
   let i = 0;
   const step = () => {
     if (i >= list.length) return;
