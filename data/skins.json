@@ -70,5 +70,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/china_wonder/awakened.mp4",
     "poster": "img/skins/china_wonder/poster.jpg"
+  },
+  {
+    "id": "sumika_tame",
+    "idol": "sumika",
+    "name": "Tame-Lie-One-Step",
+    "nameZh": "迟疑一步",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/sumika_tame/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/sumika_tame/awakened.mp4",
+    "poster": "img/skins/sumika_tame/poster.jpg"
   }
 ]
