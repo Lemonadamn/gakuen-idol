@@ -782,5 +782,35 @@
     "style": "anomaly",
     "base": "img/skins/misuzu_gakuen/base.webp",
     "awakenedType": "none"
+  },
+  {
+    "id": "sena_gakuen",
+    "idol": "sena",
+    "name": "学園生活",
+    "nameZh": "学园生活",
+    "rarity": "R",
+    "style": "anomaly",
+    "base": "img/skins/sena_gakuen/base.webp",
+    "awakenedType": "none"
+  },
+  {
+    "id": "mao_hatsukoi",
+    "idol": "mao",
+    "name": "初恋",
+    "nameZh": "初恋",
+    "rarity": "R",
+    "style": "logic",
+    "base": "img/skins/mao_hatsukoi/base.webp",
+    "awakenedType": "none"
+  },
+  {
+    "id": "sumika_hatsukoi",
+    "idol": "sumika",
+    "name": "初恋",
+    "nameZh": "初恋",
+    "rarity": "R",
+    "style": "logic",
+    "base": "img/skins/sumika_hatsukoi/base.webp",
+    "awakenedType": "none"
   }
 ]
