@@ -118,5 +118,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/temari_ivy/awakened.mp4",
     "poster": "img/skins/temari_ivy/poster.jpg"
+  },
+  {
+    "id": "ume_riceball",
+    "idol": "ume",
+    "name": "The Rolling Riceball",
+    "nameZh": "翻滚饭团",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/ume_riceball/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/ume_riceball/awakened.mp4",
+    "poster": "img/skins/ume_riceball/poster.jpg"
   }
 ]
