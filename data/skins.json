@@ -94,5 +94,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/hiro_koukei/awakened.mp4",
     "poster": "img/skins/hiro_koukei/poster.jpg"
+  },
+  {
+    "id": "rinami_clumsy",
+    "idol": "rinami",
+    "name": "clumsy trick",
+    "nameZh": "笨拙的把戏",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/rinami_clumsy/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/rinami_clumsy/awakened.mp4",
+    "poster": "img/skins/rinami_clumsy/poster.jpg"
   }
 ]
