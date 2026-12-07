@@ -545,5 +545,27 @@
     "awakenedType": "video",
     "awakened": "img/skins/china_campus/awakened.mp4",
     "poster": "img/skins/china_campus/poster.jpg"
+  },
+  {
+    "id": "kotone_whitenight",
+    "idol": "kotone",
+    "name": "White Night! White Wish!",
+    "nameZh": "白夜！白色心愿！",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/kotone_whitenight/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/kotone_whitenight/awakened.webp"
+  },
+  {
+    "id": "saki_kangiku",
+    "idol": "saki",
+    "name": "冠菊",
+    "nameZh": "",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/saki_kangiku/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/saki_kangiku/awakened.webp"
   }
 ]
