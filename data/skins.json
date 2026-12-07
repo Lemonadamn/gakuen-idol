@@ -612,5 +612,27 @@
     "base": "img/skins/misuzu_yukkuri/base.webp",
     "awakenedType": "image",
     "awakened": "img/skins/misuzu_yukkuri/awakened.webp"
+  },
+  {
+    "id": "sena_ichibanboshi",
+    "idol": "sena",
+    "name": "一番星",
+    "nameZh": "第一颗星",
+    "rarity": "SR",
+    "style": "anomaly",
+    "base": "img/skins/sena_ichibanboshi/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/sena_ichibanboshi/awakened.webp"
+  },
+  {
+    "id": "ume_hajime",
+    "idol": "ume",
+    "name": "アイドル、はじめっ！",
+    "nameZh": "偶像，开始啦！",
+    "rarity": "SR",
+    "style": "logic",
+    "base": "img/skins/ume_hajime/base.webp",
+    "awakenedType": "image",
+    "awakened": "img/skins/ume_hajime/awakened.webp"
   }
 ]
