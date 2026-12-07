@@ -428,5 +428,29 @@
     "awakenedType": "video",
     "awakened": "img/skins/hiro_michinaru/awakened.mp4",
     "poster": "img/skins/hiro_michinaru/poster.jpg"
+  },
+  {
+    "id": "temari_itsukara",
+    "idol": "temari",
+    "name": "一体いつから",
+    "nameZh": "到底从何时起",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/temari_itsukara/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/temari_itsukara/awakened.mp4",
+    "poster": "img/skins/temari_itsukara/poster.jpg"
+  },
+  {
+    "id": "mao_mite",
+    "idol": "mao",
+    "name": "見て",
+    "nameZh": "看",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/mao_mite/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/mao_mite/awakened.mp4",
+    "poster": "img/skins/mao_mite/poster.jpg"
   }
 ]
