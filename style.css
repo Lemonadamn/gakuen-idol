@@ -224,3 +224,5 @@ footer{
 .skin-card.rarity-ssr .sc-rarity{color:#a855a8}
 .skin-card.rarity-sr .sc-rarity{color:#9a7b18}
 .skin-card.rarity-r .sc-rarity{color:#8b8f98}
+.skin-arts video{opacity:0;transition:opacity .3s ease}
+.skin-arts video.is-playing{opacity:1}
