@@ -1,0 +1,218 @@
+/* 初星学園 名簿 —— 前端（全中文） */
+'use strict';
+
+const $ = s => document.querySelector(s);
+let IDOLS = [];
+let SKINS = [];
+let STYLES = {};
+let filter = 'all';
+let sortBy = 'order';
+let keyword = '';
+
+const isStaff = it => Object.keys(it.profile || {}).length === 0;
+const num = (s, re) => { const m = String(s || '').match(re); return m ? +m[1] : 0; };
+
+function birthdayKey(p) {
+  const m = String(p['生日'] || '').match(/(\d+)月(\d+)日/);
+  return m ? (+m[1]) * 100 + (+m[2]) : 9999;
+}
+
+async function boot() {
+  const [raw, zh, skins, styles] = await Promise.all([
+    fetch('data/idols.json').then(r => r.json()),
+    fetch('data/zh.json').then(r => r.json()),
+    fetch('data/skins.json').then(r => r.json()).catch(() => []),
+    fetch('data/styles.json').then(r => r.json()).catch(() => []),
+  ]);
+  SKINS = skins;
+  STYLES = Object.fromEntries(styles.map(s => [s.id, s]));
+  IDOLS = raw.map(it => {
+    const t = zh[it.slug] || {};
+    return {
+      ...it,
+      name: t.name || it.nameJp,
+      cv: t.cv || it.cv,
+      quote: t.quote ?? it.quote,
+      desc: t.desc || it.desc,
+      profile: t.profile || {},
+    };
+  });
+  render();
+  const deep = new URLSearchParams(location.search).get('id');
+  const skinId = new URLSearchParams(location.search).get('skin');
+  if (deep) {
+    const hit = IDOLS.find(x => x.slug === deep);
+    if (hit) {
+      openSheet(hit);
+      if (skinId) {
+        const sk = SKINS.find(x => x.id === skinId);
+        if (sk) openSkin(sk, hit);
+      }
+    }
+  }
+}
+
+function matches(it) {
+  if (filter === 'student' && isStaff(it)) return false;
+  if (filter === 'staff' && !isStaff(it)) return false;
+  if (!keyword) return true;
+  const k = keyword.toLowerCase();
+  return [it.name, it.nameEn, it.cv, it.slug].some(v => String(v || '').toLowerCase().includes(k));
+}
+
+function sortList(list) {
+  const arr = [...list];
+  if (sortBy === 'birthday') arr.sort((a, b) => birthdayKey(a.profile) - birthdayKey(b.profile));
+  else if (sortBy === 'height') arr.sort((a, b) => num(a.profile['身高'], /(\d+)/) - num(b.profile['身高'], /(\d+)/));
+  else if (sortBy === 'age') arr.sort((a, b) => num(a.profile['年龄'], /(\d+)/) - num(b.profile['年龄'], /(\d+)/));
+  return arr;
+}
+
+function render() {
+  const list = sortList(IDOLS.filter(matches));
+  const grid = $('#grid');
+  grid.innerHTML = '';
+  $('#empty').hidden = list.length > 0;
+
+  for (const it of list) {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-art"><img loading="lazy" src="${it.imgs.art || it.imgs.thumb}" alt="${it.name}"></div>
+      <div class="card-meta">
+        <div class="card-name">${it.name}</div>
+        <div class="card-cv">CV：${it.cv || '—'}</div>
+      </div>
+      ${isStaff(it) ? '<span class="badge staff">教职员</span>' : '<span class="badge">学生</span>'}`;
+    card.onclick = () => openSheet(it);
+    grid.appendChild(card);
+  }
+}
+
+function openSheet(it) {
+  const sheet = $('#sheet');
+  $('#dEn').hidden = true;
+  $('#dName').textContent = it.name;
+  $('#dCv').textContent = it.cv ? `CV：${it.cv}` : '';
+  $('#dQuote').textContent = it.quote || '';
+  $('#dQuote').hidden = !it.quote;
+  $('#dDesc').textContent = it.desc || '';
+  $('#dArt').src = it.imgs.art || it.imgs.thumb;
+  $('#sheetBg').style.backgroundImage = `url('${it.imgs.bg || it.imgs.art}')`;
+
+  const dl = $('#dProfile');
+  dl.innerHTML = '';
+  const p = it.profile || {};
+  const keys = Object.keys(p);
+  if (!keys.length) {
+    dl.style.gridTemplateColumns = '1fr';
+    dl.innerHTML = `<div><dt>身份</dt><dd>${it.desc || '教职员'}</dd></div>`;
+  } else {
+    dl.style.gridTemplateColumns = '';
+    for (const k of keys) {
+      const row = document.createElement('div');
+      row.innerHTML = `<dt>${k}</dt><dd>${p[k]}</dd>`;
+      dl.appendChild(row);
+    }
+  }
+
+  $('#dOfficial').href = it.url;
+
+  renderSkinsFor(it);
+  sheet.classList.add('show');
+  sheet.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  history.replaceState(null, '', '?id=' + it.slug);
+}
+
+function closeSheet() {
+  $('#sheet').classList.remove('show');
+  $('#sheet').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  history.replaceState(null, '', location.pathname);
+}
+
+$('#sheetClose').onclick = closeSheet;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+$('#chips').onclick = e => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  [...document.querySelectorAll('.chip')].forEach(c => c.classList.toggle('on', c === b));
+  filter = b.dataset.filter;
+  render();
+};
+
+$('#sort').onchange = e => { sortBy = e.target.value; render(); };
+$('#q').oninput = e => { keyword = e.target.value.trim(); render(); };
+
+boot();
+
+/* ── 皮肤 ── */
+function renderSkinsFor(it) {
+  const list = SKINS.filter(s => s.idol === it.slug);
+  const box = $('#dSkins'), grid = $('#skinGrid');
+  box.hidden = list.length === 0;
+  grid.innerHTML = '';
+  for (const sk of list) {
+    const card = document.createElement('div');
+    card.className = 'skin-card';
+    card.innerHTML = `
+      <img loading="lazy" src="${sk.poster || sk.base}" alt="${sk.name}">
+      <div class="sc-meta">
+        <div class="sc-rarity">${sk.rarity}</div>
+        <div>${sk.name}</div>
+      </div>`;
+    card.onclick = () => openSkin(sk, it);
+    grid.appendChild(card);
+  }
+}
+
+function openSkin(sk, it) {
+  document.title = 'opening ' + (sk && sk.id);
+  const st = STYLES[sk.style] || {};
+  $('#skRarity').textContent = sk.rarity || '';
+  $('#skName').textContent = sk.nameZh ? `${sk.name}（${sk.nameZh}）` : (sk.name || '');
+  $('#skIdol').textContent = it ? it.name : '';
+  $('#skStyleName').textContent = st.nameZh || '';
+  const icon = $('#skStyleIcon');
+  if (st.icon) { icon.src = st.icon; icon.hidden = false; }
+  else icon.hidden = true;
+  $('#skStyle').hidden = !st.nameZh;
+
+  $('#skBase').src = sk.base;
+
+  const wrap = $('#skAwakenedWrap');
+  wrap.innerHTML = '';
+  if (sk.awakenedType === 'video' && sk.awakened) {
+    const v = document.createElement('video');
+    v.src = sk.awakened;
+    v.poster = sk.poster || '';
+    v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    wrap.appendChild(v);
+    v.play().catch(() => {});
+    $('#skAwakenedCap').textContent = '特训三级（动态）';
+  } else {
+    const img = document.createElement('img');
+    img.src = sk.awakened || sk.base;
+    img.alt = '特训三级立绘';
+    wrap.appendChild(img);
+    $('#skAwakenedCap').textContent = '特训三级';
+  }
+
+  $('#skinView').classList.add('show');
+  $('#skinView').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSkin() {
+  const v = $('#skinView');
+  v.classList.remove('show');
+  v.setAttribute('aria-hidden', 'true');
+  const vid = v.querySelector('video');
+  if (vid) vid.pause();
+  document.body.style.overflow = $('#sheet').classList.contains('show') ? 'hidden' : '';
+}
+
+$('#skinClose').onclick = closeSkin;
