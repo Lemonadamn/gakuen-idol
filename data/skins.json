@@ -250,5 +250,29 @@
     "awakenedType": "video",
     "awakened": "img/skins/sena_yabou/awakened.mp4",
     "poster": "img/skins/sena_yabou/poster.jpg"
+  },
+  {
+    "id": "sumika_kakushi",
+    "idol": "sumika",
+    "name": "カクシタワタシ",
+    "nameZh": "隐藏的我",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/sumika_kakushi/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/sumika_kakushi/awakened.mp4",
+    "poster": "img/skins/sumika_kakushi/poster.jpg"
+  },
+  {
+    "id": "lilja_kyokkou",
+    "idol": "lilja",
+    "name": "極光",
+    "nameZh": "极光",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/lilja_kyokkou/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/lilja_kyokkou/awakened.mp4",
+    "poster": "img/skins/lilja_kyokkou/poster.jpg"
   }
 ]
