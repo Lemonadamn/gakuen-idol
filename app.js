@@ -42,6 +42,32 @@ async function boot() {
   syncFromUrl();            // 深链接进入时不压历史，返回一次即离开
 }
 
+/* ── 视频预加载 ── */
+const prefetched = new Set();
+
+function prefetchVideo(url) {
+  if (!url || prefetched.has(url)) return;
+  prefetched.add(url);
+  const link = document.createElement('link');
+  link.rel = 'prefetch';
+  link.as = 'video';
+  link.href = url;
+  document.head.appendChild(link);
+}
+
+// 打开人物页后，按顺序把这个角色的视频逐个预热
+function prefetchSkinsOf(it) {
+  const list = SKINS.filter(s => s.idol === it.slug && s.awakenedType === 'video' && s.awakened);
+  let i = 0;
+  const step = () => {
+    if (i >= list.length) return;
+    prefetchVideo(list[i].awakened);
+    i++;
+    setTimeout(step, 320);
+  };
+  setTimeout(step, 180);
+}
+
 /* ── 名簿 ── */
 function matches(it) {
   if (filter === 'student' && isStaff(it)) return false;
@@ -109,6 +135,7 @@ function openSheet(it, push = true) {
 
   $('#dOfficial').href = it.url;
   renderSkinsFor(it);
+  prefetchSkinsOf(it);
 
   $('#sheet').classList.add('show');
   $('#sheet').setAttribute('aria-hidden', 'false');
@@ -135,6 +162,8 @@ function renderSkinsFor(it) {
         <div class="sc-rarity">${sk.rarity}</div>
         <div>${sk.name}</div>
       </div>`;
+    card.onmouseenter = () => prefetchVideo(sk.awakened);
+    card.ontouchstart = () => prefetchVideo(sk.awakened);
     card.onclick = () => openSkin(sk, it);
     grid.appendChild(card);
   }
