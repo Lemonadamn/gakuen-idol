@@ -238,5 +238,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/saki_kokon/awakened.mp4",
     "poster": "img/skins/saki_kokon/poster.jpg"
+  },
+  {
+    "id": "sena_yabou",
+    "idol": "sena",
+    "name": "小さな野望",
+    "nameZh": "小小的野心",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/sena_yabou/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/sena_yabou/awakened.mp4",
+    "poster": "img/skins/sena_yabou/poster.jpg"
   }
 ]
