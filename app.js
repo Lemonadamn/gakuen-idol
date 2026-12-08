@@ -19,14 +19,16 @@ function birthdayKey(p) {
 }
 
 async function boot() {
-  const [raw, zh, skins, styles] = await Promise.all([
+  const [raw, zh, skins, styles, songs] = await Promise.all([
     fetch('data/idols.json', { cache: 'no-cache' }).then(r => r.json()),
     fetch('data/zh.json', { cache: 'no-cache' }).then(r => r.json()),
     fetch('data/skins.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []),
     fetch('data/styles.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []),
+    fetch('data/songs.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []),
   ]);
   SKINS = skins;
   STYLES = Object.fromEntries(styles.map(s => [s.id, s]));
+  SONGS = songs;
   IDOLS = raw.map(it => {
     const t = zh[it.slug] || {};
     return {
@@ -39,6 +41,7 @@ async function boot() {
     };
   });
   render();
+  if (new URLSearchParams(location.search).get('view') === 'songs') setView('songs');
   syncFromUrl();            // 深链接进入时不压历史，返回一次即离开
 }
 
@@ -357,4 +360,141 @@ function setupSong(sk) {
     const r = track.getBoundingClientRect();
     audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
   };
+}
+/* ── 歌曲视图 ── */
+let SONGS = [];
+let currentSong = null;       // 当前正在播的卡片
+const songAudio = new Audio();
+songAudio.preload = 'metadata';
+
+function fmt(s) {
+  if (!isFinite(s)) return '0:00';
+  return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+}
+
+function idolNames(list) {
+  return (list || []).map(slug => {
+    const it = IDOLS.find(x => x.slug === slug);
+    return it ? it.name : slug;
+  }).join('・');
+}
+
+function renderSongs() {
+  const grid = $('#songGrid');
+  grid.innerHTML = '';
+  $('#songsEmpty').hidden = SONGS.length > 0;
+
+  for (const song of SONGS) {
+    const card = document.createElement('div');
+    card.className = 'song-card';
+    card.innerHTML = `
+      <div class="disc" data-id="${song.id}">
+        <img src="${song.poster}" alt="${song.title}">
+      </div>
+      <div class="song-name">${song.title}</div>
+      <div class="song-idols">${idolNames(song.idols)}</div>
+      <div class="song-prog">
+        <div class="song-prog-track"><div class="song-prog-fill"></div></div>
+        <div class="song-prog-time"><span class="t-cur">0:00</span><span class="t-dur">0:00</span></div>
+      </div>`;
+
+    const disc = card.querySelector('.disc');
+    const fill = card.querySelector('.song-prog-fill');
+    const cur = card.querySelector('.t-cur');
+    const dur = card.querySelector('.t-dur');
+    const track = card.querySelector('.song-prog-track');
+
+    song._el = { card, disc, fill, cur, dur, track };
+
+    disc.onclick = () => toggleSong(song);
+
+    track.onclick = e => {
+      if (currentSong !== song || !songAudio.duration) return;
+      const r = track.getBoundingClientRect();
+      songAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * songAudio.duration;
+    };
+
+    grid.appendChild(card);
+  }
+}
+
+function stopSong(song, reset = true) {
+  const el = song && song._el;
+  if (!el) return;
+  el.disc.classList.remove('spinning');
+  if (reset) {
+    el.fill.style.width = '0%';
+    el.cur.textContent = '0:00';
+  }
+}
+
+function toggleSong(song) {
+  const el = song._el;
+
+  // 点的是正在播的这首 → 暂停
+  if (currentSong === song && !songAudio.paused) {
+    songAudio.pause();
+    el.disc.classList.remove('spinning');
+    return;
+  }
+
+  // 切歌：先把上一首复位
+  if (currentSong && currentSong !== song) {
+    stopSong(currentSong);
+  }
+
+  if (currentSong !== song) {
+    songAudio.src = song.audio;
+    currentSong = song;
+  }
+
+  songAudio.play().then(() => {
+    el.disc.classList.add('spinning');
+  }).catch(() => {});
+}
+
+songAudio.onloadedmetadata = () => {
+  if (currentSong && currentSong._el) currentSong._el.dur.textContent = fmt(songAudio.duration);
+};
+
+songAudio.ontimeupdate = () => {
+  if (!currentSong || !currentSong._el || !songAudio.duration) return;
+  const el = currentSong._el;
+  el.fill.style.width = (songAudio.currentTime / songAudio.duration * 100).toFixed(2) + '%';
+  el.cur.textContent = fmt(songAudio.currentTime);
+};
+
+songAudio.onended = () => {          // 播完就停，不循环、不接下一首
+  if (currentSong) stopSong(currentSong);
+};
+
+function setView(view) {
+  const isSongs = view === 'songs';
+  $('#rosterView').hidden = isSongs;
+  $('#songsView').hidden = !isSongs;
+  $('#chips').style.display = isSongs ? 'none' : '';
+  document.querySelector('.sort').style.display = isSongs ? 'none' : '';
+  [...document.querySelectorAll('.tab')].forEach(t => t.classList.toggle('on', t.dataset.view === view));
+  if (isSongs) { renderSongs(); probeDurations(); }
+  history.replaceState(null, '', isSongs ? '?view=songs' : location.pathname);
+}
+
+$('#tabs').onclick = e => {
+  const b = e.target.closest('.tab');
+  if (b) setView(b.dataset.view);
+};
+// 渲染后后台取一次时长（只读元数据，不下载整首歌）
+function probeDurations() {
+  SONGS.forEach((song, i) => {
+    setTimeout(() => {
+      if (!song._el) return;
+      const probe = new Audio();
+      probe.preload = 'metadata';
+      probe.src = song.audio;
+      probe.onloadedmetadata = () => {
+        song._el.dur.textContent = fmt(probe.duration);
+        probe.src = '';
+      };
+    }, i * 120);
+  });
 }
