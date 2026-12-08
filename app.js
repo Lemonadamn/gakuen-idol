@@ -18,17 +18,24 @@ function birthdayKey(p) {
   return m ? (+m[1]) * 100 + (+m[2]) : 9999;
 }
 
+let SONGS_LOADED = false;
+
+// 歌曲数据只在进歌曲页时才拉
+async function ensureSongs() {
+  if (SONGS_LOADED) return;
+  SONGS_LOADED = true;
+  SONGS = await fetch('data/songs.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []);
+}
+
 async function boot() {
-  const [raw, zh, skins, styles, songs] = await Promise.all([
+  const [raw, zh, skins, styles] = await Promise.all([
     fetch('data/idols.json', { cache: 'no-cache' }).then(r => r.json()),
     fetch('data/zh.json', { cache: 'no-cache' }).then(r => r.json()),
     fetch('data/skins.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []),
     fetch('data/styles.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []),
-    fetch('data/songs.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []),
   ]);
   SKINS = skins;
   STYLES = Object.fromEntries(styles.map(s => [s.id, s]));
-  SONGS = songs;
   IDOLS = raw.map(it => {
     const t = zh[it.slug] || {};
     return {
@@ -45,43 +52,7 @@ async function boot() {
   syncFromUrl();            // 深链接进入时不压历史，返回一次即离开
 }
 
-/* ── 视频预加载 ── */
-const prefetched = new Set();
-
-function prefetchVideo(url) {
-  if (!url || prefetched.has(url)) return;
-  prefetched.add(url);
-  const link = document.createElement('link');
-  link.rel = 'prefetch';
-  link.as = 'video';
-  link.href = url;
-  document.head.appendChild(link);
-}
-
-// 打开人物页后，按顺序把这个角色的视频逐个预热
-// 按网络状况限制预热数量，避免移动流量爆掉
-function prefetchBudget() {
-  const nav = navigator;
-  const conn = nav.connection || nav.mozConnection || nav.webkitConnection;
-  if (conn && conn.saveData) return 0;               // 省流模式：不预热
-  if (conn && /2g|slow-2g|3g/.test(conn.effectiveType || '')) return 1; // 慢网：只预热 1 个
-  return 3;                                          // WiFi / 4G：预热 3 个
-}
-
-function prefetchSkinsOf(it) {
-  const budget = prefetchBudget();
-  if (budget <= 0) return;
-  const list = SKINS.filter(s => s.idol === it.slug && s.awakenedType === 'video' && s.awakened)
-    .slice(0, budget);
-  let i = 0;
-  const step = () => {
-    if (i >= list.length) return;
-    prefetchVideo(list[i].awakened);
-    i++;
-    setTimeout(step, 320);
-  };
-  setTimeout(step, 180);
-}
+/* ── 视频按需加载：不预热，点了才播 ── */
 
 /* ── 名簿 ── */
 function matches(it) {
@@ -110,7 +81,8 @@ function render() {
     const card = document.createElement('article');
     card.className = 'card';
     card.innerHTML = `
-      <div class="card-art"><img loading="lazy" src="${it.imgs.art || it.imgs.thumb}" alt="${it.name}"></div>
+      <div class="card-art"><img loading="lazy" decoding="async" src="${it.imgs.art.replace(/art\.\w+$/, 'card.webp')}"
+        onerror="this.onerror=null;this.src='${it.imgs.art}'" alt="${it.name}"></div>
       <div class="card-meta">
         <div class="card-name">${it.name}</div>
         <div class="card-cv">CV：${it.cv || '—'}</div>
@@ -150,7 +122,6 @@ function openSheet(it, push = true) {
 
   $('#dOfficial').href = it.url;
   renderSkinsFor(it);
-  prefetchSkinsOf(it);
 
   $('#sheet').classList.add('show');
   $('#sheet').setAttribute('aria-hidden', 'false');
@@ -185,13 +156,12 @@ function renderSkinsFor(it) {
     const card = document.createElement('div');
     card.className = 'skin-card rarity-' + String(sk.rarity || 'R').toLowerCase();
     card.innerHTML = `
-      <img src="${sk.base}" alt="${sk.name}">
+      <img loading="lazy" decoding="async" src="${sk.base.replace(/\/(base|awakened)\.\w+$/, '/thumb.webp')}"
+        onerror="this.onerror=null;this.src='${sk.base}'" alt="${sk.name}">
       <div class="sc-meta">
         <div class="sc-rarity">${sk.rarity}</div>
         <div>${sk.name}</div>
       </div>`;
-    card.onmouseenter = () => prefetchVideo(sk.awakened);
-    card.ontouchstart = () => prefetchVideo(sk.awakened);
     card.onclick = () => openSkin(sk, it);
     grid.appendChild(card);
   }
@@ -218,15 +188,14 @@ function openSkin(sk, it, push = true) {
     const v = document.createElement('video');
     v.src = sk.awakened;
     v.poster = sk.poster || '';
-    v.preload = 'auto';
+    v.preload = 'none';            // 不预载，点一下才拉视频
     v.loop = true; v.muted = true; v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-    v.addEventListener('playing', () => v.classList.add('is-playing'));
-    v.addEventListener('waiting', () => v.classList.remove('is-playing'));
+    wrap.classList.add('playable');
+    v.addEventListener('playing', () => { v.classList.add('is-playing'); wrap.classList.remove('playable'); });
+    v.addEventListener('pause', () => { v.classList.remove('is-playing'); wrap.classList.add('playable'); });
+    v.onclick = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
     wrap.appendChild(v);
-    const tryPlay = () => v.play().catch(() => {});
-    v.addEventListener('canplay', tryPlay, { once: true });
-    tryPlay();
     $('#skAwakenedCap').textContent = '特训三级（动态）';
   } else if (sk.awakenedType === 'none') {
     wrap.closest('figure').hidden = true;
@@ -344,7 +313,7 @@ function renderSongs() {
       <div class="song-idols">${idolNames(song.idols)}</div>
       <div class="song-prog">
         <div class="song-prog-track"><div class="song-prog-fill"></div></div>
-        <div class="song-prog-time"><span class="t-cur">0:00</span><span class="t-dur">0:00</span></div>
+        <div class="song-prog-time"><span class="t-cur">0:00</span><span class="t-dur"></span></div>
       </div>`;
 
     const disc = card.querySelector('.disc');
@@ -424,26 +393,11 @@ function setView(view) {
   $('#chips').style.display = isSongs ? 'none' : '';
   document.querySelector('.sort').style.display = isSongs ? 'none' : '';
   [...document.querySelectorAll('.tab')].forEach(t => t.classList.toggle('on', t.dataset.view === view));
-  if (isSongs) { renderSongs(); probeDurations(); }
   history.replaceState(null, '', isSongs ? '?view=songs' : location.pathname);
+  if (isSongs) ensureSongs().then(renderSongs);
 }
 
 $('#tabs').onclick = e => {
   const b = e.target.closest('.tab');
   if (b) setView(b.dataset.view);
 };
-// 渲染后后台取一次时长（只读元数据，不下载整首歌）
-function probeDurations() {
-  SONGS.forEach((song, i) => {
-    setTimeout(() => {
-      if (!song._el) return;
-      const probe = new Audio();
-      probe.preload = 'metadata';
-      probe.src = song.audio;
-      probe.onloadedmetadata = () => {
-        song._el.dur.textContent = fmt(probe.duration);
-        probe.src = '';
-      };
-    }, i * 120);
-  });
-}
