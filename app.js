@@ -297,42 +297,138 @@ function idolNames(list) {
   }).join('・');
 }
 
-function renderSongs() {
-  const grid = $('#songGrid');
-  grid.innerHTML = '';
-  $('#songsEmpty').hidden = SONGS.length > 0;
+/* ── 歌曲分组：独唱（按人）/ 合唱 ── */
+// 每个学生的专属主题色
+const IDOL_COLORS = {
+  saki: '#ee6e90', temari: '#7ec8e8', kotone: '#f2d22e', tsubame: '#4c9ed9',
+  mao: '#b79bdd', lilja: '#93a9be', china: '#f59b4a', sumika: '#9bd69b',
+  hiro: '#1f56b0', sena: '#f0b429', misuzu: '#5fb4e0', ume: '#e85456',
+  rinami: '#f6a8c5', kanae: '#2f7a5f', asari: '#4aa86a',
+};
+const CHORUS_COLOR = '#f39800';
 
-  for (const song of SONGS) {
-    const card = document.createElement('div');
-    card.className = 'song-card';
-    card.innerHTML = `
+function tint(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+function createSongCard(song, showIdols) {
+  const card = document.createElement('div');
+  card.className = 'song-card';
+  card.innerHTML = `
       <div class="disc" data-id="${song.id}">
-        <img src="${song.poster}" alt="${song.title}">
+        <img loading="lazy" decoding="async" src="${song.poster}" alt="${song.title}">
       </div>
       <div class="song-name">${song.titleZh ? `${song.title}（${song.titleZh}）` : song.title}</div>
-      <div class="song-idols">${idolNames(song.idols)}</div>
+      ${showIdols ? `<div class="song-idols">${idolNames(song.idols)}</div>` : ''}
       <div class="song-prog">
         <div class="song-prog-track"><div class="song-prog-fill"></div></div>
         <div class="song-prog-time"><span class="t-cur">0:00</span><span class="t-dur"></span></div>
       </div>`;
 
-    const disc = card.querySelector('.disc');
-    const fill = card.querySelector('.song-prog-fill');
-    const cur = card.querySelector('.t-cur');
-    const dur = card.querySelector('.t-dur');
-    const track = card.querySelector('.song-prog-track');
+  const disc = card.querySelector('.disc');
+  const fill = card.querySelector('.song-prog-fill');
+  const cur = card.querySelector('.t-cur');
+  const dur = card.querySelector('.t-dur');
+  const track = card.querySelector('.song-prog-track');
 
-    song._el = { card, disc, fill, cur, dur, track };
+  song._el = { card, disc, fill, cur, dur, track };
 
-    disc.onclick = () => toggleSong(song);
+  disc.onclick = () => toggleSong(song);
 
-    track.onclick = e => {
-      if (currentSong !== song || !songAudio.duration) return;
-      const r = track.getBoundingClientRect();
-      songAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * songAudio.duration;
+  track.onclick = e => {
+    if (currentSong !== song || !songAudio.duration) return;
+    const r = track.getBoundingClientRect();
+    songAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * songAudio.duration;
+  };
+
+  return card;
+}
+
+// 收起面板时把这支歌停掉，避免「卡片没了但声音还在」
+function closePanel(panel) {
+  if (!panel || panel.hidden) return;
+  const card = currentSong && currentSong._el && currentSong._el.card;
+  if (card && panel.contains(card)) {
+    songAudio.pause();
+    stopSong(currentSong);
+  }
+  panel.hidden = true;
+  panel.dataset.key = '';
+  panel.innerHTML = '';
+}
+
+function fillPanel(panel, key, color, label, songs, showIdols) {
+  closePanel(panel);
+  panel.dataset.key = key;
+  panel.style.setProperty('--c', color);
+  panel.style.setProperty('--tint', tint(color, .12));
+  panel.innerHTML = `<p class="song-panel-t">${label} · ${songs.length} 首</p><div class="song-grid"></div>`;
+  const grid = panel.querySelector('.song-grid');
+  songs.forEach(s => grid.appendChild(createSongCard(s, showIdols)));
+  panel.hidden = false;
+}
+
+function renderSongs() {
+  $('#songsEmpty').hidden = SONGS.length > 0;
+
+  const solos = SONGS.filter(s => (s.idols || []).length === 1);
+  const chorus = SONGS.filter(s => (s.idols || []).length > 1);
+
+  // 独唱按演唱者聚合，顺序跟名簿走
+  const byIdol = new Map();
+  for (const s of solos) {
+    const k = s.idols[0];
+    if (!byIdol.has(k)) byIdol.set(k, []);
+    byIdol.get(k).push(s);
+  }
+  const order = IDOLS.map(it => it.slug).filter(k => byIdol.has(k));
+  for (const k of byIdol.keys()) if (!order.includes(k)) order.push(k);  // 名簿外的人排最后
+
+  const soloList = $('#soloList');
+  const soloPanel = $('#soloPanel');
+  soloList.innerHTML = '';
+  closePanel(soloPanel);
+  $('#soloCount').textContent = `${byIdol.size} 人 · ${solos.length} 首`;
+
+  for (const slug of order) {
+    const it = IDOLS.find(x => x.slug === slug);
+    const color = IDOL_COLORS[slug] || '#9a9a9a';
+    const songs = byIdol.get(slug);
+    const chip = document.createElement('button');
+    chip.className = 'song-idol';
+    chip.dataset.key = slug;
+    chip.style.setProperty('--c', color);
+    chip.style.setProperty('--tint', tint(color, .12));
+    chip.innerHTML = `<i class="dot"></i><span class="nm">${it ? it.name : slug}</span><span class="cnt">${songs.length}</span>`;
+    chip.onclick = () => {
+      const open = soloPanel.dataset.key === slug && !soloPanel.hidden;
+      soloList.querySelectorAll('.song-idol').forEach(c => c.classList.toggle('on', !open && c.dataset.key === slug));
+      if (open) closePanel(soloPanel);
+      else fillPanel(soloPanel, slug, color, it ? it.name : slug, songs, false);
     };
+    soloList.appendChild(chip);
+  }
 
-    grid.appendChild(card);
+  const chorusList = $('#chorusList');
+  const chorusPanel = $('#chorusPanel');
+  chorusList.innerHTML = '';
+  closePanel(chorusPanel);
+  $('#chorusCount').textContent = `${chorus.length} 首`;
+  if (chorus.length) {
+    const chip = document.createElement('button');
+    chip.className = 'song-idol';
+    chip.dataset.key = 'chorus';
+    chip.style.setProperty('--c', CHORUS_COLOR);
+    chip.style.setProperty('--tint', tint(CHORUS_COLOR, .12));
+    chip.innerHTML = `<i class="dot"></i><span class="nm">合唱</span><span class="cnt">${chorus.length}</span>`;
+    chip.onclick = () => {
+      const open = chorusPanel.dataset.key === 'chorus' && !chorusPanel.hidden;
+      chip.classList.toggle('on', !open);
+      if (open) closePanel(chorusPanel);
+      else fillPanel(chorusPanel, 'chorus', CHORUS_COLOR, '合唱', chorus, true);
+    };
+    chorusList.appendChild(chip);
   }
 }
 
