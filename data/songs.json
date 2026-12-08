@@ -451,5 +451,55 @@
     ],
     "poster": "img/songs/sekaiichi.webp",
     "audio": "audio/songs/sekaiichi.mp3"
+  },
+  {
+    "id": "fluorite",
+    "title": "Fluorite",
+    "titleZh": "萤石",
+    "idols": [
+      "mao"
+    ],
+    "poster": "img/songs/fluorite.webp",
+    "audio": "audio/songs/fluorite.mp3"
+  },
+  {
+    "id": "hakusen",
+    "title": "白線",
+    "titleZh": "白线",
+    "idols": [
+      "lilja"
+    ],
+    "poster": "img/songs/hakusen.webp",
+    "audio": "audio/songs/hakusen.mp3"
+  },
+  {
+    "id": "wonder_scale",
+    "title": "Wonder Scale",
+    "titleZh": "奇迹音阶",
+    "idols": [
+      "china"
+    ],
+    "poster": "img/songs/wonder_scale.webp",
+    "audio": "audio/songs/wonder_scale.mp3"
+  },
+  {
+    "id": "tame_lie_one_step",
+    "title": "Tame-Lie-One-Step",
+    "titleZh": "迟疑一步",
+    "idols": [
+      "sumika"
+    ],
+    "poster": "img/songs/tame_lie_one_step.webp",
+    "audio": "audio/songs/tame_lie_one_step.mp3"
+  },
+  {
+    "id": "clumsy_trick",
+    "title": "clumsy trick",
+    "titleZh": "笨拙的把戏",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/clumsy_trick.webp",
+    "audio": "audio/songs/clumsy_trick.mp3"
   }
 ]
