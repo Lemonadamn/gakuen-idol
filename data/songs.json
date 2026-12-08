@@ -7,7 +7,7 @@
       "tsubame",
       "mao"
     ],
-    "poster": "img/songs/unbalance.jpg",
+    "poster": "img/songs/unbalance.webp",
     "audio": "audio/songs/unbalance.mp3"
   },
   {
@@ -17,7 +17,7 @@
     "idols": [
       "saki"
     ],
-    "poster": "img/songs/kokon.jpg",
+    "poster": "img/songs/kokon.webp",
     "audio": "audio/songs/kokon.mp3"
   },
   {
@@ -27,7 +27,7 @@
     "idols": [
       "saki"
     ],
-    "poster": "img/songs/kangiku.jpg",
+    "poster": "img/songs/kangiku.webp",
     "audio": "audio/songs/kangiku.mp3"
   },
   {
@@ -37,7 +37,7 @@
     "idols": [
       "saki"
     ],
-    "poster": "img/songs/gamushara.jpg",
+    "poster": "img/songs/gamushara.webp",
     "audio": "audio/songs/gamushara.mp3"
   },
   {
@@ -47,7 +47,7 @@
     "idols": [
       "rinami"
     ],
-    "poster": "img/songs/ubu36.jpg",
+    "poster": "img/songs/ubu36.webp",
     "audio": "audio/songs/ubu36.mp3"
   },
   {
@@ -57,7 +57,7 @@
     "idols": [
       "asari"
     ],
-    "poster": "img/songs/kokon_asari.jpg",
+    "poster": "img/songs/kokon_asari.webp",
     "audio": "audio/songs/kokon_asari.mp3"
   },
   {
@@ -67,7 +67,7 @@
     "idols": [
       "kotone"
     ],
-    "poster": "img/songs/whitenight.jpg",
+    "poster": "img/songs/whitenight.webp",
     "audio": "audio/songs/whitenight.mp3"
   },
   {
@@ -77,7 +77,7 @@
     "idols": [
       "rinami"
     ],
-    "poster": "img/songs/utagoe.jpg",
+    "poster": "img/songs/utagoe.webp",
     "audio": "audio/songs/utagoe.mp3"
   },
   {
@@ -87,7 +87,7 @@
     "idols": [
       "kotone"
     ],
-    "poster": "img/songs/miracle.jpg",
+    "poster": "img/songs/miracle.webp",
     "audio": "audio/songs/miracle.mp3"
   },
   {
@@ -97,7 +97,7 @@
     "idols": [
       "hiro"
     ],
-    "poster": "img/songs/contemporary.jpg",
+    "poster": "img/songs/contemporary.webp",
     "audio": "audio/songs/contemporary.mp3"
   },
   {
@@ -107,7 +107,7 @@
     "idols": [
       "rinami"
     ],
-    "poster": "img/songs/luv.jpg",
+    "poster": "img/songs/luv.webp",
     "audio": "audio/songs/luv.mp3"
   },
   {
@@ -117,7 +117,7 @@
     "idols": [
       "sena"
     ],
-    "poster": "img/songs/choochoo.jpg",
+    "poster": "img/songs/choochoo.webp",
     "audio": "audio/songs/choochoo.mp3"
   },
   {
@@ -127,7 +127,7 @@
     "idols": [
       "sumika"
     ],
-    "poster": "img/songs/kirakira.jpg",
+    "poster": "img/songs/kirakira.webp",
     "audio": "audio/songs/kirakira.mp3"
   },
   {
@@ -137,7 +137,7 @@
     "idols": [
       "mao"
     ],
-    "poster": "img/songs/mite.jpg",
+    "poster": "img/songs/mite.webp",
     "audio": "audio/songs/mite.mp3"
   },
   {
@@ -147,7 +147,7 @@
     "idols": [
       "lilja"
     ],
-    "poster": "img/songs/gamushara_lilja.jpg",
+    "poster": "img/songs/gamushara_lilja.webp",
     "audio": "audio/songs/gamushara_lilja.mp3"
   },
   {
@@ -157,7 +157,7 @@
     "idols": [
       "kotone"
     ],
-    "poster": "img/songs/shukishuki.jpg",
+    "poster": "img/songs/shukishuki.webp",
     "audio": "audio/songs/shukishuki.mp3"
   },
   {
@@ -167,7 +167,7 @@
     "idols": [
       "china"
     ],
-    "poster": "img/songs/solfege.jpg",
+    "poster": "img/songs/solfege.webp",
     "audio": "audio/songs/solfege.mp3"
   },
   {
@@ -177,7 +177,7 @@
     "idols": [
       "lilja"
     ],
-    "poster": "img/songs/fragile_heart.jpg",
+    "poster": "img/songs/fragile_heart.webp",
     "audio": "audio/songs/fragile_heart.mp3"
   },
   {
@@ -187,7 +187,7 @@
     "idols": [
       "temari"
     ],
-    "poster": "img/songs/unhappy_light.jpg",
+    "poster": "img/songs/unhappy_light.webp",
     "audio": "audio/songs/unhappy_light.mp3"
   },
   {
@@ -197,7 +197,7 @@
     "idols": [
       "rinami"
     ],
-    "poster": "img/songs/howling.jpg",
+    "poster": "img/songs/howling.webp",
     "audio": "audio/songs/howling.mp3"
   },
   {
@@ -207,7 +207,7 @@
     "idols": [
       "temari"
     ],
-    "poster": "img/songs/kokon_temari.jpg",
+    "poster": "img/songs/kokon_temari.webp",
     "audio": "audio/songs/kokon_temari.mp3"
   },
   {
@@ -219,7 +219,7 @@
       "temari",
       "kotone"
     ],
-    "poster": "img/songs/iris.jpg",
+    "poster": "img/songs/iris.webp",
     "audio": "audio/songs/iris.mp3"
   },
   {
@@ -229,7 +229,7 @@
     "idols": [
       "kotone"
     ],
-    "poster": "img/songs/the_cute.jpg",
+    "poster": "img/songs/the_cute.webp",
     "audio": "audio/songs/the_cute.mp3"
   },
   {
@@ -239,7 +239,7 @@
     "idols": [
       "sena"
     ],
-    "poster": "img/songs/our_chant.jpg",
+    "poster": "img/songs/our_chant.webp",
     "audio": "audio/songs/our_chant.mp3"
   },
   {
@@ -249,7 +249,7 @@
     "idols": [
       "saki"
     ],
-    "poster": "img/songs/try_it_now.jpg",
+    "poster": "img/songs/try_it_now.webp",
     "audio": "audio/songs/try_it_now.mp3"
   },
   {
@@ -259,7 +259,7 @@
     "idols": [
       "lilja"
     ],
-    "poster": "img/songs/sakura_lilja.jpg",
+    "poster": "img/songs/sakura_lilja.webp",
     "audio": "audio/songs/sakura_lilja.mp3"
   },
   {
@@ -269,7 +269,7 @@
     "idols": [
       "china"
     ],
-    "poster": "img/songs/sakura_china.jpg",
+    "poster": "img/songs/sakura_china.webp",
     "audio": "audio/songs/sakura_china.mp3"
   },
   {
@@ -279,7 +279,7 @@
     "idols": [
       "asari"
     ],
-    "poster": "img/songs/sakura_asari.jpg",
+    "poster": "img/songs/sakura_asari.webp",
     "audio": "audio/songs/sakura_asari.mp3"
   },
   {
@@ -289,7 +289,7 @@
     "idols": [
       "saki"
     ],
-    "poster": "img/songs/yukidoke.jpg",
+    "poster": "img/songs/yukidoke.webp",
     "audio": "audio/songs/yukidoke.mp3"
   },
   {
@@ -299,7 +299,7 @@
     "idols": [
       "rinami"
     ],
-    "poster": "img/songs/marble_heart.jpg",
+    "poster": "img/songs/marble_heart.webp",
     "audio": "audio/songs/marble_heart.mp3"
   },
   {
@@ -309,7 +309,7 @@
     "idols": [
       "china"
     ],
-    "poster": "img/songs/yukidoke_china.jpg",
+    "poster": "img/songs/yukidoke_china.webp",
     "audio": "audio/songs/yukidoke_china.mp3"
   },
   {
@@ -319,7 +319,7 @@
     "idols": [
       "temari"
     ],
-    "poster": "img/songs/yukidoke_temari.jpg",
+    "poster": "img/songs/yukidoke_temari.webp",
     "audio": "audio/songs/yukidoke_temari.mp3"
   },
   {
@@ -329,7 +329,7 @@
     "idols": [
       "sumika"
     ],
-    "poster": "img/songs/happy_millefeuille.jpg",
+    "poster": "img/songs/happy_millefeuille.webp",
     "audio": "audio/songs/happy_millefeuille.mp3"
   },
   {
@@ -339,7 +339,7 @@
     "idols": [
       "misuzu"
     ],
-    "poster": "img/songs/taisetsuna.jpg",
+    "poster": "img/songs/taisetsuna.webp",
     "audio": "audio/songs/taisetsuna.mp3"
   },
   {
@@ -349,7 +349,7 @@
     "idols": [
       "mao"
     ],
-    "poster": "img/songs/sweet_magic.jpg",
+    "poster": "img/songs/sweet_magic.webp",
     "audio": "audio/songs/sweet_magic.mp3"
   },
   {
@@ -359,7 +359,7 @@
     "idols": [
       "sumika"
     ],
-    "poster": "img/songs/kakushita_watashi.jpg",
+    "poster": "img/songs/kakushita_watashi.webp",
     "audio": "audio/songs/kakushita_watashi.mp3"
   },
   {
@@ -369,7 +369,7 @@
     "idols": [
       "sena"
     ],
-    "poster": "img/songs/cosmetic.jpg",
+    "poster": "img/songs/cosmetic.webp",
     "audio": "audio/songs/cosmetic.mp3"
   },
   {
@@ -379,7 +379,7 @@
     "idols": [
       "sumika"
     ],
-    "poster": "img/songs/ride_on_beat.jpg",
+    "poster": "img/songs/ride_on_beat.webp",
     "audio": "audio/songs/ride_on_beat.mp3"
   },
   {
@@ -389,7 +389,7 @@
     "idols": [
       "mao"
     ],
-    "poster": "img/songs/kasou_kyousoukyoku.jpg",
+    "poster": "img/songs/kasou_kyousoukyoku.webp",
     "audio": "audio/songs/kasou_kyousoukyoku.mp3"
   },
   {
@@ -399,7 +399,7 @@
     "idols": [
       "china"
     ],
-    "poster": "img/songs/kangiku_china.jpg",
+    "poster": "img/songs/kangiku_china.webp",
     "audio": "audio/songs/kangiku_china.mp3"
   },
   {
@@ -409,7 +409,7 @@
     "idols": [
       "lilja"
     ],
-    "poster": "img/songs/kangiku_lilja.jpg",
+    "poster": "img/songs/kangiku_lilja.webp",
     "audio": "audio/songs/kangiku_lilja.mp3"
   },
   {
@@ -419,7 +419,7 @@
     "idols": [
       "mao"
     ],
-    "poster": "img/songs/kangiku_mao.jpg",
+    "poster": "img/songs/kangiku_mao.webp",
     "audio": "audio/songs/kangiku_mao.mp3"
   },
   {
@@ -429,7 +429,7 @@
     "idols": [
       "ume"
     ],
-    "poster": "img/songs/riceball.jpg",
+    "poster": "img/songs/riceball.webp",
     "audio": "audio/songs/riceball.mp3"
   },
   {
@@ -439,7 +439,7 @@
     "idols": [
       "saki"
     ],
-    "poster": "img/songs/fighting_my_way.jpg",
+    "poster": "img/songs/fighting_my_way.webp",
     "audio": "audio/songs/fighting_my_way.mp3"
   },
   {
@@ -449,7 +449,7 @@
     "idols": [
       "kotone"
     ],
-    "poster": "img/songs/sekaiichi.jpg",
+    "poster": "img/songs/sekaiichi.webp",
     "audio": "audio/songs/sekaiichi.mp3"
   }
 ]
