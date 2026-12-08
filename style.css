@@ -223,8 +223,14 @@ footer{
 .skin-card.rarity-ssr .sc-rarity{color:#a855a8}
 .skin-card.rarity-sr .sc-rarity{color:#9a7b18}
 .skin-card.rarity-r .sc-rarity{color:#8b8f98}
-.skin-arts video{opacity:0;transition:opacity .3s ease}
-.skin-arts video.is-playing{opacity:1}
+.skin-arts video{cursor:pointer}
+#skAwakenedWrap{position:relative}
+#skAwakenedWrap.playable::after{
+  content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+  padding-left:4px;background:rgba(18,18,22,.42);color:#fff;font-size:20px;
+  pointer-events:none;
+}
 
 /* ── 视图切换 ── */
 .tabs{display:flex;gap:6px;margin-right:6px}
