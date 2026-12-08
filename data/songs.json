@@ -149,5 +149,25 @@
     ],
     "poster": "img/songs/gamushara_lilja.jpg",
     "audio": "audio/songs/gamushara_lilja.mp3"
+  },
+  {
+    "id": "shukishuki",
+    "title": "自己肯定感爆上げ↑↑しゅきしゅきソング",
+    "titleZh": "自我肯定感爆棚↑↑ 喜欢喜欢之歌",
+    "idols": [
+      "kotone"
+    ],
+    "poster": "img/songs/shukishuki.jpg",
+    "audio": "audio/songs/shukishuki.mp3"
+  },
+  {
+    "id": "solfege",
+    "title": "ときめきのソルフェージュ",
+    "titleZh": "心动的视唱练耳",
+    "idols": [
+      "china"
+    ],
+    "poster": "img/songs/solfege.jpg",
+    "audio": "audio/songs/solfege.mp3"
   }
 ]
