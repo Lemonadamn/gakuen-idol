@@ -331,5 +331,35 @@
     ],
     "poster": "img/songs/happy_millefeuille.jpg",
     "audio": "audio/songs/happy_millefeuille.mp3"
+  },
+  {
+    "id": "taisetsuna",
+    "title": "たいせつなもの",
+    "titleZh": "重要的东西",
+    "idols": [
+      "misuzu"
+    ],
+    "poster": "img/songs/taisetsuna.jpg",
+    "audio": "audio/songs/taisetsuna.mp3"
+  },
+  {
+    "id": "sweet_magic",
+    "title": "Sweet Magic",
+    "titleZh": "甜蜜魔法",
+    "idols": [
+      "mao"
+    ],
+    "poster": "img/songs/sweet_magic.jpg",
+    "audio": "audio/songs/sweet_magic.mp3"
+  },
+  {
+    "id": "kakushita_watashi",
+    "title": "カクシタワタシ",
+    "titleZh": "隐藏的我",
+    "idols": [
+      "sumika"
+    ],
+    "poster": "img/songs/kakushita_watashi.jpg",
+    "audio": "audio/songs/kakushita_watashi.mp3"
   }
 ]
