@@ -242,6 +242,27 @@ footer{
 .tab.on{background:linear-gradient(90deg,#ff7600 0%,#f39800 100%);border-color:#f39800;color:#fff;font-weight:600}
 
 /* ── 歌曲 ── */
+/* ── 歌曲：独唱 / 合唱 分组 ── */
+.song-sec{margin:6px 0 40px}
+.song-sec-t{
+  display:flex;align-items:baseline;gap:10px;margin:0 0 16px;
+  font-size:15px;letter-spacing:.12em;color:var(--ink-2);font-weight:700;
+}
+.song-sec-t:before{content:'';width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,#ff7600,#f39800)}
+.song-sec-t span{font-size:11.5px;color:#a5a5a5;letter-spacing:.04em;font-weight:400}
+.song-idol-list{display:flex;flex-wrap:wrap;gap:9px}
+.song-idol{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:99px;
+  border:1px solid var(--line);background:#fff;cursor:pointer;
+  font-family:inherit;font-size:13px;color:#3f3f3f;letter-spacing:.03em;transition:.16s;
+}
+.song-idol .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.song-idol .cnt{font-size:10.5px;color:#a5a5a5}
+.song-idol:hover{border-color:var(--c);color:#222}
+.song-idol.on{background:var(--tint);border-color:var(--c);color:#222}
+.song-idol.on .cnt{color:#6f6f6f}
+.song-panel{margin-top:22px;border-top:2px solid var(--c);padding-top:10px}
+.song-panel-t{margin:0;padding:6px 2px 2px;font-size:12px;letter-spacing:.08em;color:var(--c)}
 .song-grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
   gap:clamp(20px,3vw,40px);padding:8px 0 20px;
