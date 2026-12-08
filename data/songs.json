@@ -39,5 +39,15 @@
     ],
     "poster": "img/songs/gamushara.jpg",
     "audio": "audio/songs/gamushara.mp3"
+  },
+  {
+    "id": "ubu36",
+    "title": "36℃ U・B・U",
+    "titleZh": "做你自己",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/ubu36.jpg",
+    "audio": "audio/songs/ubu36.mp3"
   }
 ]
