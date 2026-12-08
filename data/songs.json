@@ -271,5 +271,25 @@
     ],
     "poster": "img/songs/sakura_china.jpg",
     "audio": "audio/songs/sakura_china.mp3"
+  },
+  {
+    "id": "sakura_asari",
+    "title": "桜フォトグラフ",
+    "titleZh": "樱花相片",
+    "idols": [
+      "asari"
+    ],
+    "poster": "img/songs/sakura_asari.jpg",
+    "audio": "audio/songs/sakura_asari.mp3"
+  },
+  {
+    "id": "yukidoke",
+    "title": "雪解けに",
+    "titleZh": "雪融之时",
+    "idols": [
+      "saki"
+    ],
+    "poster": "img/songs/yukidoke.jpg",
+    "audio": "audio/songs/yukidoke.mp3"
   }
 ]
