@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>初星学园 名簿 | 学园偶像大师 角色名簿</title>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -23,6 +23,10 @@
 </header>
 
 <nav class="filters" id="filters">
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-view="roster">名簿</button>
+    <button class="tab" data-view="songs">歌曲</button>
+  </div>
   <div class="chips" id="chips">
     <button class="chip on" data-filter="all">全部</button>
     <button class="chip" data-filter="student">学生</button>
@@ -40,8 +44,15 @@
 </nav>
 
 <main>
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>没有找到符合条件的学生。</p>
+  <section id="rosterView">
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>没有找到符合条件的学生。</p>
+  </section>
+
+  <section id="songsView" hidden>
+    <div class="song-grid" id="songGrid"></div>
+    <p class="empty" id="songsEmpty" hidden>还没有添加歌曲。</p>
+  </section>
 </main>
 
 <footer>
@@ -115,6 +126,6 @@
   </div>
 </div>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
