@@ -119,5 +119,15 @@
     ],
     "poster": "img/songs/choochoo.jpg",
     "audio": "audio/songs/choochoo.mp3"
+  },
+  {
+    "id": "kirakira",
+    "title": "Kira Kira",
+    "titleZh": "闪闪发光",
+    "idols": [
+      "sumika"
+    ],
+    "poster": "img/songs/kirakira.jpg",
+    "audio": "audio/songs/kirakira.mp3"
   }
 ]
