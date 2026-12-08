@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>初星学园 名簿 | 学园偶像大师 角色名簿</title>
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 
@@ -50,7 +50,16 @@
   </section>
 
   <section id="songsView" hidden>
-    <div class="song-grid" id="songGrid"></div>
+    <div class="song-sec">
+      <h3 class="song-sec-t">独唱<span id="soloCount"></span></h3>
+      <div class="song-idol-list" id="soloList"></div>
+      <div class="song-panel" id="soloPanel" hidden></div>
+    </div>
+    <div class="song-sec">
+      <h3 class="song-sec-t">合唱<span id="chorusCount"></span></h3>
+      <div class="song-idol-list" id="chorusList"></div>
+      <div class="song-panel" id="chorusPanel" hidden></div>
+    </div>
     <p class="empty" id="songsEmpty" hidden>还没有添加歌曲。</p>
   </section>
 </main>
@@ -112,6 +121,6 @@
   </div>
 </div>
 
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
