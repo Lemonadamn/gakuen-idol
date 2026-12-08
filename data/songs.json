@@ -109,5 +109,15 @@
     ],
     "poster": "img/songs/luv.jpg",
     "audio": "audio/songs/luv.mp3"
+  },
+  {
+    "id": "choochoo",
+    "title": "Choo Choo Choo",
+    "titleZh": "呜——呜——呜——",
+    "idols": [
+      "sena"
+    ],
+    "poster": "img/songs/choochoo.jpg",
+    "audio": "audio/songs/choochoo.mp3"
   }
 ]
