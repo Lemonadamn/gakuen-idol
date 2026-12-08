@@ -411,5 +411,45 @@
     ],
     "poster": "img/songs/kangiku_lilja.jpg",
     "audio": "audio/songs/kangiku_lilja.mp3"
+  },
+  {
+    "id": "kangiku_mao",
+    "title": "冠菊",
+    "titleZh": "",
+    "idols": [
+      "mao"
+    ],
+    "poster": "img/songs/kangiku_mao.jpg",
+    "audio": "audio/songs/kangiku_mao.mp3"
+  },
+  {
+    "id": "riceball",
+    "title": "The Rolling Riceball",
+    "titleZh": "翻滚饭团",
+    "idols": [
+      "ume"
+    ],
+    "poster": "img/songs/riceball.jpg",
+    "audio": "audio/songs/riceball.mp3"
+  },
+  {
+    "id": "fighting_my_way",
+    "title": "Fighting My Way",
+    "titleZh": "以我自己的方式战斗",
+    "idols": [
+      "saki"
+    ],
+    "poster": "img/songs/fighting_my_way.jpg",
+    "audio": "audio/songs/fighting_my_way.mp3"
+  },
+  {
+    "id": "sekaiichi",
+    "title": "世界一可愛い私",
+    "titleZh": "世界第一可爱的我",
+    "idols": [
+      "kotone"
+    ],
+    "poster": "img/songs/sekaiichi.jpg",
+    "audio": "audio/songs/sekaiichi.mp3"
   }
 ]
