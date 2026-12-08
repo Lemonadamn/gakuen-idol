@@ -29,5 +29,15 @@
     ],
     "poster": "img/songs/kangiku.jpg",
     "audio": "audio/songs/kangiku.mp3"
+  },
+  {
+    "id": "gamushara",
+    "title": "がむしゃらに行こう！",
+    "titleZh": "不顾一切地上吧！",
+    "idols": [
+      "saki"
+    ],
+    "poster": "img/songs/gamushara.jpg",
+    "audio": "audio/songs/gamushara.mp3"
   }
 ]
