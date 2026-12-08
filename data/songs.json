@@ -361,5 +361,55 @@
     ],
     "poster": "img/songs/kakushita_watashi.jpg",
     "audio": "audio/songs/kakushita_watashi.mp3"
+  },
+  {
+    "id": "cosmetic",
+    "title": "Cosmetic",
+    "titleZh": "化妆品",
+    "idols": [
+      "sena"
+    ],
+    "poster": "img/songs/cosmetic.jpg",
+    "audio": "audio/songs/cosmetic.mp3"
+  },
+  {
+    "id": "ride_on_beat",
+    "title": "Ride on Beat",
+    "titleZh": "乘着节拍",
+    "idols": [
+      "sumika"
+    ],
+    "poster": "img/songs/ride_on_beat.jpg",
+    "audio": "audio/songs/ride_on_beat.mp3"
+  },
+  {
+    "id": "kasou_kyousoukyoku",
+    "title": "仮装狂騒曲",
+    "titleZh": "化装狂想曲",
+    "idols": [
+      "mao"
+    ],
+    "poster": "img/songs/kasou_kyousoukyoku.jpg",
+    "audio": "audio/songs/kasou_kyousoukyoku.mp3"
+  },
+  {
+    "id": "kangiku_china",
+    "title": "冠菊",
+    "titleZh": "",
+    "idols": [
+      "china"
+    ],
+    "poster": "img/songs/kangiku_china.jpg",
+    "audio": "audio/songs/kangiku_china.mp3"
+  },
+  {
+    "id": "kangiku_lilja",
+    "title": "冠菊",
+    "titleZh": "",
+    "idols": [
+      "lilja"
+    ],
+    "poster": "img/songs/kangiku_lilja.jpg",
+    "audio": "audio/songs/kangiku_lilja.mp3"
   }
 ]
