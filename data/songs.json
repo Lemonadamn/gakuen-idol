@@ -129,5 +129,25 @@
     ],
     "poster": "img/songs/kirakira.jpg",
     "audio": "audio/songs/kirakira.mp3"
+  },
+  {
+    "id": "mite",
+    "title": "見て",
+    "titleZh": "看吧",
+    "idols": [
+      "mao"
+    ],
+    "poster": "img/songs/mite.jpg",
+    "audio": "audio/songs/mite.mp3"
+  },
+  {
+    "id": "gamushara_lilja",
+    "title": "がむしゃらに行こう！",
+    "titleZh": "不顾一切地上吧！",
+    "idols": [
+      "lilja"
+    ],
+    "poster": "img/songs/gamushara_lilja.jpg",
+    "audio": "audio/songs/gamushara_lilja.mp3"
   }
 ]
