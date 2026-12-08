@@ -245,7 +245,6 @@ function openSkin(sk, it, push = true) {
   sv.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   sv.scrollTop = 0;   // 皮肤详情每次从头开始
-  setupSong(sk);
 
   if (push) {
     history.pushState({ view: 'skin', id: sk.id, idol: sk.idol }, '', `?id=${sk.idol}&skin=${sk.id}`);
@@ -311,56 +310,6 @@ $('#q').oninput = e => { keyword = e.target.value.trim(); render(); };
 
 boot();
 
-/* ── 皮肤对应的歌 ── */
-function fmtTime(sec) {
-  if (!isFinite(sec)) return '0:00';
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return m + ':' + String(s).padStart(2, '0');
-}
-
-function setupSong(sk) {
-  const bar = $('#songBar'), audio = $('#songAudio'), play = $('#songPlay');
-  const icon = $('#songIcon'), fill = $('#songFill');
-  const cur = $('#songCur'), dur = $('#songDur'), track = $('#songTrack');
-
-  audio.pause();
-  audio.removeAttribute('src');
-  audio.load();
-  fill.style.width = '0%';
-  cur.textContent = '0:00';
-  dur.textContent = '0:00';
-  icon.textContent = '▶';
-
-  if (!sk.song || !sk.song.src) {
-    bar.hidden = true;
-    return;
-  }
-
-  bar.hidden = false;
-  $('#songTitle').textContent = sk.song.title || sk.name;
-  audio.src = sk.song.src;
-  audio.preload = 'metadata';
-
-  play.onclick = () => {
-    if (audio.paused) audio.play().catch(() => {});
-    else audio.pause();
-  };
-  audio.onplay = () => { icon.textContent = '❚❚'; };
-  audio.onpause = () => { icon.textContent = '▶'; };
-  audio.onloadedmetadata = () => { dur.textContent = fmtTime(audio.duration); };
-  audio.ontimeupdate = () => {
-    if (!audio.duration) return;
-    fill.style.width = (audio.currentTime / audio.duration * 100).toFixed(2) + '%';
-    cur.textContent = fmtTime(audio.currentTime);
-  };
-  audio.onended = () => { icon.textContent = '▶'; fill.style.width = '0%'; cur.textContent = '0:00'; };
-  track.onclick = e => {
-    if (!audio.duration) return;
-    const r = track.getBoundingClientRect();
-    audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
-  };
-}
 /* ── 歌曲视图 ── */
 let SONGS = [];
 let currentSong = null;       // 当前正在播的卡片
