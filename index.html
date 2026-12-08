@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>初星学园 名簿 | 学园偶像大师 角色名簿</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -98,9 +98,23 @@
         <div id="skAwakenedWrap"></div>
       </figure>
     </div>
+
+    <div class="song-bar" id="songBar" hidden>
+      <button class="song-play" id="songPlay" aria-label="播放">
+        <span id="songIcon">▶</span>
+      </button>
+      <div class="song-body">
+        <div class="song-title" id="songTitle"></div>
+        <div class="song-track" id="songTrack">
+          <div class="song-fill" id="songFill"></div>
+        </div>
+        <div class="song-time"><span id="songCur">0:00</span> / <span id="songDur">0:00</span></div>
+      </div>
+      <audio id="songAudio" preload="none"></audio>
+    </div>
   </div>
 </div>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
