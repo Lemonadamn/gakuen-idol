@@ -272,7 +272,7 @@ footer{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
   gap:clamp(20px,3vw,40px);padding:8px 0 20px;
 }
-.song-card{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:290px;width:100%;margin:0 auto}
+.song-card{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:290px;width:100%;margin:0 auto;height:100%}
 .disc{
   position:relative;width:100%;aspect-ratio:1;border-radius:50%;
   overflow:hidden;cursor:pointer;background:#111;
@@ -291,9 +291,9 @@ footer{
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){ .disc.spinning{animation-duration:40s} }
 
-.song-name{margin-top:18px;font-size:16px;font-weight:700;color:#3f3f3f;letter-spacing:.03em;line-height:1.4}
+.song-name{margin-top:18px;min-height:2.9em;font-size:16px;font-weight:700;color:#3f3f3f;letter-spacing:.03em;line-height:1.4}
 .song-idols{margin-top:6px;font-size:12.5px;color:#f39800;letter-spacing:.05em}
-.song-prog{margin-top:12px;width:100%;display:flex;flex-direction:column;gap:6px}
+.song-prog{margin-top:auto;padding-top:12px;width:100%;display:flex;flex-direction:column;gap:6px}
 .song-prog-track{position:relative;height:5px;border-radius:99px;background:#f1ece5;cursor:pointer;overflow:hidden}
 .song-prog-fill{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:99px;background:linear-gradient(90deg,#ff7600,#f39800);transition:width .15s linear}
 .song-prog-time{display:flex;justify-content:space-between;font-size:11px;color:#a5a5a5;letter-spacing:.05em}
