@@ -169,5 +169,25 @@
     ],
     "poster": "img/songs/solfege.jpg",
     "audio": "audio/songs/solfege.mp3"
+  },
+  {
+    "id": "fragile_heart",
+    "title": "Fragile Heart",
+    "titleZh": "脆弱的心",
+    "idols": [
+      "lilja"
+    ],
+    "poster": "img/songs/fragile_heart.jpg",
+    "audio": "audio/songs/fragile_heart.mp3"
+  },
+  {
+    "id": "unhappy_light",
+    "title": "Unhappy Light",
+    "titleZh": "忧郁之光",
+    "idols": [
+      "temari"
+    ],
+    "poster": "img/songs/unhappy_light.jpg",
+    "audio": "audio/songs/unhappy_light.mp3"
   }
 ]
