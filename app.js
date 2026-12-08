@@ -391,7 +391,7 @@ function renderSongs() {
       <div class="disc" data-id="${song.id}">
         <img src="${song.poster}" alt="${song.title}">
       </div>
-      <div class="song-name">${song.title}</div>
+      <div class="song-name">${song.titleZh ? `${song.title}（${song.titleZh}）` : song.title}</div>
       <div class="song-idols">${idolNames(song.idols)}</div>
       <div class="song-prog">
         <div class="song-prog-track"><div class="song-prog-fill"></div></div>
