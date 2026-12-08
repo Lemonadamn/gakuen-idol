@@ -89,5 +89,15 @@
     ],
     "poster": "img/songs/miracle.jpg",
     "audio": "audio/songs/miracle.mp3"
+  },
+  {
+    "id": "contemporary",
+    "title": "コンテンポラリのダンス",
+    "titleZh": "现代舞",
+    "idols": [
+      "hiro"
+    ],
+    "poster": "img/songs/contemporary.jpg",
+    "audio": "audio/songs/contemporary.mp3"
   }
 ]
