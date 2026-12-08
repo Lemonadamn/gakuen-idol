@@ -251,5 +251,25 @@
     ],
     "poster": "img/songs/try_it_now.jpg",
     "audio": "audio/songs/try_it_now.mp3"
+  },
+  {
+    "id": "sakura_lilja",
+    "title": "桜フォトグラフ",
+    "titleZh": "樱花相片",
+    "idols": [
+      "lilja"
+    ],
+    "poster": "img/songs/sakura_lilja.jpg",
+    "audio": "audio/songs/sakura_lilja.mp3"
+  },
+  {
+    "id": "sakura_china",
+    "title": "桜フォトグラフ",
+    "titleZh": "樱花相片",
+    "idols": [
+      "china"
+    ],
+    "poster": "img/songs/sakura_china.jpg",
+    "audio": "audio/songs/sakura_china.mp3"
   }
 ]
