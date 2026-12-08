@@ -291,5 +291,45 @@
     ],
     "poster": "img/songs/yukidoke.jpg",
     "audio": "audio/songs/yukidoke.mp3"
+  },
+  {
+    "id": "marble_heart",
+    "title": "marble heart",
+    "titleZh": "大理石之心",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/marble_heart.jpg",
+    "audio": "audio/songs/marble_heart.mp3"
+  },
+  {
+    "id": "yukidoke_china",
+    "title": "雪解けに",
+    "titleZh": "雪融之时",
+    "idols": [
+      "china"
+    ],
+    "poster": "img/songs/yukidoke_china.jpg",
+    "audio": "audio/songs/yukidoke_china.mp3"
+  },
+  {
+    "id": "yukidoke_temari",
+    "title": "雪解けに",
+    "titleZh": "雪融之时",
+    "idols": [
+      "temari"
+    ],
+    "poster": "img/songs/yukidoke_temari.jpg",
+    "audio": "audio/songs/yukidoke_temari.mp3"
+  },
+  {
+    "id": "happy_millefeuille",
+    "title": "ハッピーミルフィーユ",
+    "titleZh": "快乐千层酥",
+    "idols": [
+      "sumika"
+    ],
+    "poster": "img/songs/happy_millefeuille.jpg",
+    "audio": "audio/songs/happy_millefeuille.mp3"
   }
 ]
