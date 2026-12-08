@@ -501,5 +501,25 @@
     ],
     "poster": "img/songs/clumsy_trick.webp",
     "audio": "audio/songs/clumsy_trick.mp3"
+  },
+  {
+    "id": "hyou_temari",
+    "title": "標",
+    "titleZh": "",
+    "idols": [
+      "temari"
+    ],
+    "poster": "img/songs/hyou_temari.webp",
+    "audio": "audio/songs/hyou_temari.mp3"
+  },
+  {
+    "id": "hyou_rinami",
+    "title": "標",
+    "titleZh": "",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/hyou_rinami.webp",
+    "audio": "audio/songs/hyou_rinami.mp3"
   }
 ]
