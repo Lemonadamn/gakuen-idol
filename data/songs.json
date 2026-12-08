@@ -99,5 +99,15 @@
     ],
     "poster": "img/songs/contemporary.jpg",
     "audio": "audio/songs/contemporary.mp3"
+  },
+  {
+    "id": "luv",
+    "title": "L.U.V",
+    "titleZh": "爱",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/luv.jpg",
+    "audio": "audio/songs/luv.mp3"
   }
 ]
