@@ -233,6 +233,7 @@ footer{
   padding:16px 20px;border:2px solid #f39800;border-radius:16px;
   background:#fffaf3;
 }
+.song-bar[hidden]{display:none}
 .song-play{
   flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
   background:linear-gradient(135deg,#ff7600 0%,#f39800 100%);color:#fff;
