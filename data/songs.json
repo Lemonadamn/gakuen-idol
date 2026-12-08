@@ -19,5 +19,15 @@
     ],
     "poster": "img/songs/kokon.jpg",
     "audio": "audio/songs/kokon.mp3"
+  },
+  {
+    "id": "kangiku",
+    "title": "冠菊",
+    "titleZh": "",
+    "idols": [
+      "saki"
+    ],
+    "poster": "img/songs/kangiku.jpg",
+    "audio": "audio/songs/kangiku.mp3"
   }
 ]
