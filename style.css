@@ -225,3 +225,36 @@ footer{
 .skin-card.rarity-r .sc-rarity{color:#8b8f98}
 .skin-arts video{opacity:0;transition:opacity .3s ease}
 .skin-arts video.is-playing{opacity:1}
+
+/* ── 皮肤对应的歌 ── */
+.song-bar{
+  display:flex;align-items:center;gap:16px;
+  margin:26px auto 0;max-width:760px;
+  padding:16px 20px;border:2px solid #f39800;border-radius:16px;
+  background:#fffaf3;
+}
+.song-play{
+  flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(135deg,#ff7600 0%,#f39800 100%);color:#fff;
+  font-size:17px;line-height:1;display:grid;place-items:center;
+  box-shadow:0 6px 16px rgba(243,152,0,.35);transition:transform .15s;
+}
+.song-play:hover{transform:scale(1.06)}
+.song-play:active{transform:scale(.96)}
+.song-body{flex:1;min-width:0}
+.song-title{
+  font-size:14px;font-weight:700;color:#3f3f3f;letter-spacing:.03em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px;
+}
+.song-track{
+  position:relative;height:6px;border-radius:99px;background:#ffe3c2;cursor:pointer;overflow:hidden;
+}
+.song-fill{
+  position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,#ff7600,#f39800);transition:width .1s linear;
+}
+.song-time{font-size:11.5px;color:#9a9a9a;margin-top:6px;letter-spacing:.05em}
+@media (max-width:760px){
+  .song-bar{margin-top:18px;padding:12px 14px;gap:12px}
+  .song-play{width:44px;height:44px;font-size:15px}
+}
