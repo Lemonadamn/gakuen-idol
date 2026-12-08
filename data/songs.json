@@ -59,5 +59,15 @@
     ],
     "poster": "img/songs/kokon_asari.jpg",
     "audio": "audio/songs/kokon_asari.mp3"
+  },
+  {
+    "id": "whitenight",
+    "title": "White Night! White Wish!",
+    "titleZh": "白夜！白色心愿！",
+    "idols": [
+      "kotone"
+    ],
+    "poster": "img/songs/whitenight.jpg",
+    "audio": "audio/songs/whitenight.mp3"
   }
 ]
