@@ -69,5 +69,15 @@
     ],
     "poster": "img/songs/whitenight.jpg",
     "audio": "audio/songs/whitenight.mp3"
+  },
+  {
+    "id": "utagoe",
+    "title": "歌声は君いろ",
+    "titleZh": "歌声是你之色",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/utagoe.jpg",
+    "audio": "audio/songs/utagoe.mp3"
   }
 ]
