@@ -209,5 +209,27 @@
     ],
     "poster": "img/songs/kokon_temari.jpg",
     "audio": "audio/songs/kokon_temari.mp3"
+  },
+  {
+    "id": "iris",
+    "title": "雨上がりのアイリス",
+    "titleZh": "雨后的鸢尾花",
+    "idols": [
+      "saki",
+      "temari",
+      "kotone"
+    ],
+    "poster": "img/songs/iris.jpg",
+    "audio": "audio/songs/iris.mp3"
+  },
+  {
+    "id": "the_cute",
+    "title": "The Cute!!!",
+    "titleZh": "真可爱!!!",
+    "idols": [
+      "kotone"
+    ],
+    "poster": "img/songs/the_cute.jpg",
+    "audio": "audio/songs/the_cute.mp3"
   }
 ]
