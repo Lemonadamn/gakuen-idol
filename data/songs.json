@@ -189,5 +189,25 @@
     ],
     "poster": "img/songs/unhappy_light.jpg",
     "audio": "audio/songs/unhappy_light.mp3"
+  },
+  {
+    "id": "howling",
+    "title": "Howling over the World",
+    "titleZh": "向世界怒吼",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/howling.jpg",
+    "audio": "audio/songs/howling.mp3"
+  },
+  {
+    "id": "kokon_temari",
+    "title": "古今東西ちょちょいのちょい",
+    "titleZh": "古今东西，手到擒来",
+    "idols": [
+      "temari"
+    ],
+    "poster": "img/songs/kokon_temari.jpg",
+    "audio": "audio/songs/kokon_temari.mp3"
   }
 ]
