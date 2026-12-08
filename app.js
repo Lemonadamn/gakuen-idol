@@ -153,6 +153,10 @@ function openSheet(it, push = true) {
   $('#sheet').setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 
+  // 人物页每次从头开始（名簿本身保留滚动位置）
+  const sheetScroll = $('#sheet').querySelector('.sheet-inner');
+  if (sheetScroll) sheetScroll.scrollTop = 0;
+
   if (push) {
     history.pushState({ view: 'idol', id: it.slug }, '', '?id=' + it.slug);
     depth++;
@@ -224,9 +228,11 @@ function openSkin(sk, it, push = true) {
     $('#skAwakenedCap').textContent = '特训三级';
   }
 
-  $('#skinView').classList.add('show');
-  $('#skinView').setAttribute('aria-hidden', 'false');
+  const sv = $('#skinView');
+  sv.classList.add('show');
+  sv.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  sv.scrollTop = 0;   // 皮肤详情每次从头开始
 
   if (push) {
     history.pushState({ view: 'skin', id: sk.id, idol: sk.idol }, '', `?id=${sk.idol}&skin=${sk.id}`);
