@@ -521,5 +521,36 @@
     ],
     "poster": "img/songs/hyou_rinami.webp",
     "audio": "audio/songs/hyou_rinami.mp3"
+  },
+  {
+    "id": "neechau_temari",
+    "title": "「ねえ、言っちゃうよ。」",
+    "titleZh": "呐，我说出口了",
+    "idols": [
+      "temari"
+    ],
+    "poster": "img/songs/neechau_temari.webp",
+    "audio": "audio/songs/neechau_temari.mp3"
+  },
+  {
+    "id": "neechau_rinami",
+    "title": "「ねえ、言っちゃうよ。」",
+    "titleZh": "呐，我说出口了",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/neechau_rinami.webp",
+    "audio": "audio/songs/neechau_rinami.mp3"
+  },
+  {
+    "id": "sugar_flavor",
+    "title": "SUGAR FLAVOR",
+    "titleZh": "糖味",
+    "idols": [
+      "mao",
+      "rinami"
+    ],
+    "poster": "img/songs/sugar_flavor.webp",
+    "audio": "audio/songs/sugar_flavor.mp3"
   }
 ]
