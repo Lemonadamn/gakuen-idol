@@ -231,5 +231,25 @@
     ],
     "poster": "img/songs/the_cute.jpg",
     "audio": "audio/songs/the_cute.mp3"
+  },
+  {
+    "id": "our_chant",
+    "title": "Our Chant",
+    "titleZh": "我们的歌",
+    "idols": [
+      "sena"
+    ],
+    "poster": "img/songs/our_chant.jpg",
+    "audio": "audio/songs/our_chant.mp3"
+  },
+  {
+    "id": "try_it_now",
+    "title": "Try it now",
+    "titleZh": "现在就试",
+    "idols": [
+      "saki"
+    ],
+    "poster": "img/songs/try_it_now.jpg",
+    "audio": "audio/songs/try_it_now.mp3"
   }
 ]
