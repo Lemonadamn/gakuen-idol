@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "id": "unbalance",
+    "title": "アンバランス",
+    "titleZh": "失衡",
+    "idols": ["tsubame", "mao"],
+    "poster": "img/songs/unbalance.jpg",
+    "audio": "audio/songs/unbalance.mp3"
+  }
+]
