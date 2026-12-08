@@ -49,5 +49,15 @@
     ],
     "poster": "img/songs/ubu36.jpg",
     "audio": "audio/songs/ubu36.mp3"
+  },
+  {
+    "id": "kokon_asari",
+    "title": "古今東西ちょちょいのちょい",
+    "titleZh": "古今东西，手到擒来",
+    "idols": [
+      "asari"
+    ],
+    "poster": "img/songs/kokon_asari.jpg",
+    "audio": "audio/songs/kokon_asari.mp3"
   }
 ]
