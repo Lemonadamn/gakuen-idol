@@ -164,8 +164,17 @@ function openSheet(it, push = true) {
 }
 
 /* ── 皮肤 ── */
+const RARITY_RANK = { SSR: 0, SR: 1, R: 2 };
+
 function renderSkinsFor(it) {
-  const list = SKINS.filter(s => s.idol === it.slug);
+  const list = SKINS
+    .filter(s => s.idol === it.slug)
+    .slice()
+    .sort((a, b) => {
+      const ra = RARITY_RANK[a.rarity] ?? 3;
+      const rb = RARITY_RANK[b.rarity] ?? 3;
+      return ra - rb;   // 同级保持原有顺序（加入先后）
+    });
   const box = $('#dSkins'), grid = $('#skinGrid');
   box.hidden = list.length === 0;
   grid.innerHTML = '';
