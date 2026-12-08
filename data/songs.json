@@ -552,5 +552,39 @@
     ],
     "poster": "img/songs/sugar_flavor.webp",
     "audio": "audio/songs/sugar_flavor.mp3"
+  },
+  {
+    "id": "garakuta_temari",
+    "title": "ガラクタロード",
+    "titleZh": "废品之路",
+    "idols": [
+      "temari"
+    ],
+    "poster": "img/songs/garakuta_temari.webp",
+    "audio": "audio/songs/garakuta_temari.mp3"
+  },
+  {
+    "id": "garakuta_rinami",
+    "title": "ガラクタロード",
+    "titleZh": "废品之路",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/garakuta_rinami.webp",
+    "audio": "audio/songs/garakuta_rinami.mp3"
+  },
+  {
+    "id": "search_right",
+    "title": "SEARCH RIGHT",
+    "titleZh": "向右寻找",
+    "idols": [
+      "saki",
+      "mao",
+      "sumika",
+      "hiro",
+      "rinami"
+    ],
+    "poster": "img/songs/search_right.webp",
+    "audio": "audio/songs/search_right.mp3"
   }
 ]
