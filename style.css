@@ -232,6 +232,24 @@ footer{
   pointer-events:none;
 }
 
+/* ── 分享按钮 ── */
+.share-fab{
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:120;
+  display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border:0;border-radius:99px;
+  background:linear-gradient(135deg,#ff7600 0%,#f39800 100%);color:#fff;
+  font-family:inherit;font-size:13px;letter-spacing:.05em;cursor:pointer;
+  box-shadow:0 10px 24px rgba(243,152,0,.36);transition:transform .15s,box-shadow .15s;
+}
+.share-fab:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(243,152,0,.45)}
+.share-fab:active{transform:scale(.97)}
+.share-toast{
+  position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:121;
+  padding:9px 15px;border-radius:12px;background:rgba(32,32,36,.92);color:#fff;
+  font-size:12.5px;letter-spacing:.03em;opacity:0;transform:translateY(6px);
+  transition:opacity .2s,transform .2s;pointer-events:none;
+}
+.share-toast.show{opacity:1;transform:translateY(0)}
+
 /* ── 视图切换 ── */
 .tabs{display:flex;gap:6px;margin-right:6px}
 .tab{
