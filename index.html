@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>初星学园 名簿 | 学园偶像大师 角色名簿</title>
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
   <div class="tabs" id="tabs">
     <button class="tab on" data-view="roster">名簿</button>
     <button class="tab" data-view="songs">歌曲</button>
+    <button class="tab" data-view="gallery">画册</button>
   </div>
   <div class="chips" id="chips">
     <button class="chip on" data-filter="all">全部</button>
@@ -62,7 +63,18 @@
     </div>
     <p class="empty" id="songsEmpty" hidden>还没有添加歌曲。</p>
   </section>
+
+  <section id="galleryView" hidden>
+    <div class="gal-grid" id="galGrid"></div>
+    <p class="empty" id="galEmpty" hidden>还没有添加图片。</p>
+  </section>
 </main>
+
+<!-- 画册大图 -->
+<div class="photo" id="photoView" aria-hidden="true">
+  <button class="photo-close" id="photoClose" aria-label="关闭">✕</button>
+  <img id="photoImg" alt="">
+</div>
 
 <footer>
   <p>本站为非官方粉丝向资料站，角色与图像版权归 ©Bandai Namco Entertainment Inc. 所有。</p>
@@ -125,6 +137,6 @@
 <button class="share-fab" id="shareBtn" aria-label="分享当前页面">🔗 分享</button>
 <div class="share-toast" id="shareToast" role="status"></div>
 
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
