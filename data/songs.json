@@ -606,5 +606,25 @@
     ],
     "poster": "img/songs/endless_dance_rinami.webp",
     "audio": "audio/songs/endless_dance_rinami.mp3"
+  },
+  {
+    "id": "howling_temari",
+    "title": "Howling over the World",
+    "titleZh": "向世界怒吼",
+    "idols": [
+      "temari"
+    ],
+    "poster": "img/songs/howling_temari.webp",
+    "audio": "audio/songs/howling_temari.mp3"
+  },
+  {
+    "id": "kasou_rinami",
+    "title": "仮装狂騒曲",
+    "titleZh": "化装狂想曲",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/kasou_rinami.webp",
+    "audio": "audio/songs/kasou_rinami.mp3"
   }
 ]
