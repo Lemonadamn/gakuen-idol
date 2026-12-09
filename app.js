@@ -48,8 +48,104 @@ async function boot() {
     };
   });
   render();
-  if (new URLSearchParams(location.search).get('view') === 'songs') setView('songs');
+  const wantSongs = new URLSearchParams(location.search).get('view') === 'songs';
+  if (wantSongs) await setView('songs');
   syncFromUrl();            // 深链接进入时不压历史，返回一次即离开
+  await restoreShareState();
+}
+
+/* ── 分享：把「当前页 + 展开的面板 + 正在放的歌」编进链接 ── */
+function shareParams() {
+  const p = new URLSearchParams(location.search);
+  if (!$('#songsView').hidden) {
+    p.set('view', 'songs');
+    const soloKey = $('#soloPanel').dataset.key;
+    const chorusKey = $('#chorusPanel').dataset.key;
+    if (soloKey) { p.set('idol', soloKey); p.delete('chorus'); }
+    else if (chorusKey) { p.set('chorus', '1'); p.delete('idol'); }
+    else { p.delete('idol'); p.delete('chorus'); }
+    if (currentSong) p.set('song', currentSong.id); else p.delete('song');
+  } else {
+    p.delete('view'); p.delete('idol'); p.delete('chorus'); p.delete('song');
+  }
+  return p;
+}
+
+function shareUrl() {
+  const u = new URL(location.href);
+  u.search = shareParams().toString();
+  u.hash = '';
+  return u.toString();
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* 落到下面的兜底 */ }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  return ok;
+}
+
+function toast(msg, ms = 2200) {
+  const el = $('#shareToast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), ms);
+}
+
+function openIdolPanel(slug) {
+  const chip = document.querySelector(`#soloList .song-idol[data-key="${slug}"]`);
+  if (chip) chip.click();
+}
+
+function openChorusPanel() {
+  const chip = document.querySelector('#chorusList .song-idol');
+  if (chip) chip.click();
+}
+
+// 分享进来的链接：还原面板 + 自动播放；被浏览器拦了就等第一次点击
+function autoResumeIfBlocked(song) {
+  setTimeout(() => {
+    if (currentSong !== song || !songAudio.paused) return;
+    toast('浏览器拦了自动播放，点一下页面开始播放', 6000);
+    window.addEventListener('pointerdown', () => {
+      if (songAudio.paused && currentSong === song) toggleSong(song);
+    }, { once: true });
+  }, 500);
+}
+
+async function restoreShareState() {
+  const p = new URLSearchParams(location.search);
+  const idol = p.get('idol');
+  const chorus = p.get('chorus') === '1';
+  const sid = p.get('song');
+  if (!idol && !chorus && !sid) return;
+  await ensureSongs();
+  if (idol) openIdolPanel(idol);
+  else if (chorus) openChorusPanel();
+  if (!sid) return;
+  const song = SONGS.find(s => s.id === sid);
+  if (!song) return;
+  if (!song._el) {                     // 不在刚开的面板里 → 按它自己的归属再开一次
+    const ids = song.idols || [];
+    if (ids.length === 1) openIdolPanel(ids[0]);
+    else if (ids.length > 1) openChorusPanel();
+  }
+  if (!song._el) return;
+  toggleSong(song);
+  autoResumeIfBlocked(song);
 }
 
 /* ── 视频按需加载：不预热，点了才播 ── */
@@ -489,11 +585,24 @@ function setView(view) {
   $('#chips').style.display = isSongs ? 'none' : '';
   document.querySelector('.sort').style.display = isSongs ? 'none' : '';
   [...document.querySelectorAll('.tab')].forEach(t => t.classList.toggle('on', t.dataset.view === view));
-  history.replaceState(null, '', isSongs ? '?view=songs' : location.pathname);
-  if (isSongs) ensureSongs().then(renderSongs);
+  if (isSongs) {
+    const p = new URLSearchParams(location.search);
+    p.set('view', 'songs');                       // 保留分享链接里的 idol/song 参数
+    history.replaceState(null, '', '?' + p.toString());
+  } else {
+    history.replaceState(null, '', location.pathname);
+  }
+  if (isSongs) return ensureSongs().then(renderSongs);
 }
 
 $('#tabs').onclick = e => {
   const b = e.target.closest('.tab');
   if (b) setView(b.dataset.view);
+};
+
+$('#shareBtn').onclick = async () => {
+  const url = shareUrl();
+  history.replaceState(null, '', '?' + shareParams().toString());   // 地址栏也同步成可分享的状态
+  const ok = await copyText(url);
+  toast(ok ? '链接已复制' : '复制失败，已更新地址栏');
 };
