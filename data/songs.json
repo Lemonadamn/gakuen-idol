@@ -586,5 +586,25 @@
     ],
     "poster": "img/songs/search_right.webp",
     "audio": "audio/songs/search_right.mp3"
+  },
+  {
+    "id": "endless_dance_temari",
+    "title": "ENDLESS DANCE",
+    "titleZh": "无尽之舞",
+    "idols": [
+      "temari"
+    ],
+    "poster": "img/songs/endless_dance_temari.webp",
+    "audio": "audio/songs/endless_dance_temari.mp3"
+  },
+  {
+    "id": "endless_dance_rinami",
+    "title": "ENDLESS DANCE",
+    "titleZh": "无尽之舞",
+    "idols": [
+      "rinami"
+    ],
+    "poster": "img/songs/endless_dance_rinami.webp",
+    "audio": "audio/songs/endless_dance_rinami.mp3"
   }
 ]
