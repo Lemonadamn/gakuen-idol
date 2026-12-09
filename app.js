@@ -48,8 +48,17 @@ async function boot() {
     };
   });
   render();
-  const wantSongs = new URLSearchParams(location.search).get('view') === 'songs';
-  if (wantSongs) await setView('songs');
+  const startParams = new URLSearchParams(location.search);
+  const wantView = startParams.get('view');
+  const wantPhoto = startParams.get('photo');
+  if (wantView === 'songs') await setView('songs');
+  else if (wantView === 'gallery') {
+    await setView('gallery');
+    if (wantPhoto) {
+      const g = GALLERY.find(x => x.id === wantPhoto);
+      if (g) openPhoto(g);
+    }
+  }
   syncFromUrl();            // 深链接进入时不压历史，返回一次即离开
   await restoreShareState();
 }
@@ -57,16 +66,26 @@ async function boot() {
 /* ── 分享：把「当前页 + 展开的面板 + 正在放的歌」编进链接 ── */
 function shareParams() {
   const p = new URLSearchParams(location.search);
+  if (currentPhoto) {
+    p.set('view', 'gallery');
+    p.set('photo', currentPhoto.id);
+    p.delete('idol'); p.delete('chorus'); p.delete('song');
+    return p;
+  }
   if (!$('#songsView').hidden) {
     p.set('view', 'songs');
+    p.delete('photo');
     const soloKey = $('#soloPanel').dataset.key;
     const chorusKey = $('#chorusPanel').dataset.key;
     if (soloKey) { p.set('idol', soloKey); p.delete('chorus'); }
     else if (chorusKey) { p.set('chorus', '1'); p.delete('idol'); }
     else { p.delete('idol'); p.delete('chorus'); }
     if (currentSong) p.set('song', currentSong.id); else p.delete('song');
+  } else if (!$('#galleryView').hidden) {
+    p.set('view', 'gallery');
+    p.delete('photo'); p.delete('idol'); p.delete('chorus'); p.delete('song');
   } else {
-    p.delete('view'); p.delete('idol'); p.delete('chorus'); p.delete('song');
+    p.delete('view'); p.delete('idol'); p.delete('chorus'); p.delete('song'); p.delete('photo');
   }
   return p;
 }
@@ -578,21 +597,81 @@ songAudio.onended = () => {          // 播完就停，不循环、不接下一�
   if (currentSong) stopSong(currentSong);
 };
 
+/* ── 画册 ── */
+let GALLERY_LOADED = false;
+let GALLERY = [];
+let currentPhoto = null;
+
+async function ensureGallery() {
+  if (GALLERY_LOADED) return;
+  GALLERY_LOADED = true;
+  GALLERY = await fetch('data/gallery.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []);
+}
+
+function renderGallery() {
+  const grid = $('#galGrid');
+  grid.innerHTML = '';
+  $('#galEmpty').hidden = GALLERY.length > 0;
+  for (const g of GALLERY) {
+    const b = document.createElement('button');
+    b.className = 'gal-item';
+    b.innerHTML = `<img loading="lazy" decoding="async" src="${g.thumb}" alt="">`;
+    b.onclick = () => openPhoto(g);
+    grid.appendChild(b);
+  }
+}
+
+function openPhoto(g) {
+  currentPhoto = g;
+  const img = $('#photoImg');
+  img.src = g.file;                 // 点开才拉正图
+  const box = $('#photoView');
+  box.classList.add('show');
+  box.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePhoto() {
+  const box = $('#photoView');
+  if (!box.classList.contains('show')) return;
+  box.classList.remove('show');
+  box.setAttribute('aria-hidden', 'true');
+  $('#photoImg').removeAttribute('src');
+  document.body.style.overflow = '';
+  currentPhoto = null;
+  const p = new URLSearchParams(location.search);
+  if (p.get('view') === 'gallery' && p.get('photo')) {
+    p.delete('photo');
+    history.replaceState(null, '', '?' + p.toString());
+  }
+}
+
+$('#photoClose').onclick = closePhoto;
+$('#photoView').onclick = e => { if (e.target.id === 'photoView') closePhoto(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePhoto(); });
+
 function setView(view) {
   const isSongs = view === 'songs';
-  $('#rosterView').hidden = isSongs;
+  const isGallery = view === 'gallery';
+  const isRoster = view === 'roster';
+  closePhoto();
+  $('#rosterView').hidden = !isRoster;
   $('#songsView').hidden = !isSongs;
-  $('#chips').style.display = isSongs ? 'none' : '';
-  document.querySelector('.sort').style.display = isSongs ? 'none' : '';
+  $('#galleryView').hidden = !isGallery;
+  $('#chips').style.display = isRoster ? '' : 'none';
+  document.querySelector('.sort').style.display = isRoster ? '' : 'none';
   [...document.querySelectorAll('.tab')].forEach(t => t.classList.toggle('on', t.dataset.view === view));
-  if (isSongs) {
+  if (isSongs || isGallery) {
     const p = new URLSearchParams(location.search);
-    p.set('view', 'songs');                       // 保留分享链接里的 idol/song 参数
+    p.set('view', view);
+    p.delete('photo');
+    if (isGallery) { p.delete('idol'); p.delete('chorus'); p.delete('song'); }
     history.replaceState(null, '', '?' + p.toString());
   } else {
     history.replaceState(null, '', location.pathname);
   }
   if (isSongs) return ensureSongs().then(renderSongs);
+  if (isGallery) return ensureGallery().then(renderGallery);
 }
 
 $('#tabs').onclick = e => {
