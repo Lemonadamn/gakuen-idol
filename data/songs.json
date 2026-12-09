@@ -626,5 +626,57 @@
     ],
     "poster": "img/songs/kasou_rinami.webp",
     "audio": "audio/songs/kasou_rinami.mp3"
+  },
+  {
+    "id": "kasou_temari",
+    "title": "仮装狂騒曲",
+    "titleZh": "化装狂想曲",
+    "idols": [
+      "temari"
+    ],
+    "poster": "img/songs/kasou_temari.webp",
+    "audio": "audio/songs/kasou_temari.mp3"
+  },
+  {
+    "id": "my_stage",
+    "title": "MY STAGE",
+    "titleZh": "我的舞台",
+    "idols": [
+      "tsubame"
+    ],
+    "poster": "img/songs/my_stage.webp",
+    "audio": "audio/songs/my_stage.mp3"
+  },
+  {
+    "id": "fuwafuwa",
+    "title": "ふわふわ",
+    "titleZh": "轻飘飘",
+    "idols": [
+      "kotone"
+    ],
+    "poster": "img/songs/fuwafuwa.webp",
+    "audio": "audio/songs/fuwafuwa.mp3"
+  },
+  {
+    "id": "tokimeki_emotion",
+    "title": "ときめきエモーション",
+    "titleZh": "心动情感",
+    "idols": [
+      "lilja",
+      "sumika"
+    ],
+    "poster": "img/songs/tokimeki_emotion.webp",
+    "audio": "audio/songs/tokimeki_emotion.mp3"
+  },
+  {
+    "id": "michinaru",
+    "title": "みちなるひろがる",
+    "titleZh": "路渐延伸",
+    "idols": [
+      "china",
+      "hiro"
+    ],
+    "poster": "img/songs/michinaru.webp",
+    "audio": "audio/songs/michinaru.mp3"
   }
 ]
