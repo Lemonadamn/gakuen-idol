@@ -617,7 +617,7 @@ function ensureAnalyser() {
     if (audioCtx.state !== 'running' || analyser) return !!analyser;
     const srcNode = audioCtx.createMediaElementSource(songAudio);
     analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 512;
+    analyser.fftSize = 1024;
     analyser.smoothingTimeConstant = 0.72;
     srcNode.connect(analyser);
     analyser.connect(audioCtx.destination);
@@ -656,9 +656,11 @@ function glowStep() {
   const el = song._el;
   if (el && el.box) {
     analyser.getByteFrequencyData(freqData);
+    // 只取底鼓/贝斯：44.1k / 1024 ≈ 43 Hz 一格，第 1~4 格 ≈ 43~215 Hz
+    // 人声基频（200~500 Hz）和高音基本落在这一段之外
     let sum = 0;
-    for (let i = 1; i <= 14; i++) sum += freqData[i];   // 低频当节拍
-    const v = Math.min(1, sum / 14 / 160);
+    for (let i = 1; i <= 4; i++) sum += freqData[i];
+    const v = Math.min(1, sum / 4 / 150);
     el.box.style.setProperty('--pulse', (1 + v * 0.15).toFixed(4));
   }
   glowRaf = requestAnimationFrame(glowStep);
