@@ -599,11 +599,14 @@ function setSongSrc(song, mode) {
   songAudio.load();
 }
 
-/* ── 播放中的光晕：跟着低频节奏胀缩 ── */
+/* ── 播放中：整张唱片跟着鼓点胀缩 ── */
 let audioCtx = null;
 let analyser = null;
 let freqData = null;
 let glowRaf = 0;
+let beatBase = 0;     // 低频能量的慢速基线（≈0.4 秒）
+let beatV = 0;        // 当前的胀缩量（0~1，快起慢落）
+let riseWin = [];     // 最近 2 秒的「突增」样本，用来做自适应阈值
 
 function ensureAnalyser() {
   if (analyser) return Promise.resolve(true);
@@ -617,8 +620,8 @@ function ensureAnalyser() {
     if (audioCtx.state !== 'running' || analyser) return !!analyser;
     const srcNode = audioCtx.createMediaElementSource(songAudio);
     analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 1024;
-    analyser.smoothingTimeConstant = 0.72;
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.15;
     srcNode.connect(analyser);
     analyser.connect(audioCtx.destination);
     freqData = new Uint8Array(analyser.frequencyBinCount);
@@ -629,6 +632,7 @@ function ensureAnalyser() {
 function glowOn(song) {
   const el = song && song._el;
   if (!el || !el.box) return;
+  beatBase = 0; beatV = 0; riseWin.length = 0;   // 换歌重新起算
   el.box.classList.add('playing', 'beat');   // 先给个 CSS 节拍，接上真实频谱再换掉
   ensureAnalyser().then(ok => {
     if (!ok || currentSong !== song || songAudio.paused) return;
@@ -656,12 +660,26 @@ function glowStep() {
   const el = song._el;
   if (el && el.box) {
     analyser.getByteFrequencyData(freqData);
-    // 只取底鼓/贝斯：44.1k / 1024 ≈ 43 Hz 一格，第 1~4 格 ≈ 43~215 Hz
-    // 人声基频（200~500 Hz）和高音基本落在这一段之外
-    let sum = 0;
-    for (let i = 1; i <= 4; i++) sum += freqData[i];
-    const v = Math.min(1, sum / 4 / 150);
-    el.box.style.setProperty('--pulse', (1 + v * 0.15).toFixed(4));
+
+    // 只取 43~65 Hz（44.1k / 2048 ≈ 21.5 Hz 一格，第 2~3 格）＝ 底鼓最实的一段
+    // 这一段人声基频、中高音基本不进门
+    const e = (freqData[2] + freqData[3]) / 2;
+
+    // 0.4 秒级的慢基线 = 一直垫在下面的贝斯/轰鸣
+    beatBase = beatBase ? beatBase * 0.96 + e * 0.04 : e;
+
+    // 只有明显高于基线才算「一记鼓」，阈值用最近 2 秒的 95 分位自适应
+    const rise = Math.max(0, e - beatBase);
+    riseWin.push(rise);
+    if (riseWin.length > 120) riseWin.shift();
+    const sorted = riseWin.slice().sort((a, b) => a - b);
+    const p95 = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))] || 0.7;
+
+    const v = Math.min(1, rise / Math.max(p95, 0.7));
+    // 快起慢落：鼓点瞬间放大，两拍之间落回去
+    beatV = Math.max(v, beatV * 0.82);
+
+    el.box.style.setProperty('--pulse', (1 + beatV * 0.15).toFixed(4));
   }
   glowRaf = requestAnimationFrame(glowStep);
 }
