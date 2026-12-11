@@ -439,17 +439,29 @@ function createSongCard(song, showIdols) {
       <div class="song-prog">
         <div class="song-prog-track"><div class="song-prog-fill"></div></div>
         <div class="song-prog-time"><span class="t-cur">0:00</span><span class="t-dur"></span></div>
-      </div>`;
+      </div>
+      ${song.inst ? `<div class="song-src" data-mode="orig">
+        <button class="src-opt on" data-mode="orig">原曲</button>
+        <button class="src-opt" data-mode="inst">伴奏</button>
+      </div>` : ''}`;
 
   const disc = card.querySelector('.disc');
   const fill = card.querySelector('.song-prog-fill');
   const cur = card.querySelector('.t-cur');
   const dur = card.querySelector('.t-dur');
   const track = card.querySelector('.song-prog-track');
+  const srcBox = card.querySelector('.song-src');
 
-  song._el = { card, disc, fill, cur, dur, track };
+  song._el = { card, disc, fill, cur, dur, track, srcBox };
 
   disc.onclick = () => toggleSong(song);
+
+  if (srcBox) {
+    srcBox.onclick = e => {
+      const b = e.target.closest('.src-opt');
+      if (b) setSongSrc(song, b.dataset.mode);
+    };
+  }
 
   track.onclick = e => {
     if (currentSong !== song || !songAudio.duration) return;
@@ -557,6 +569,32 @@ function stopSong(song, reset = true) {
   }
 }
 
+// 这首歌当前该播哪条音轨（原曲 / 伴奏）
+function songSrcOf(song) {
+  return (song._src === 'inst' && song.inst) ? song.inst : song.audio;
+}
+
+// 切换原曲 / 伴奏：正在播就换音轨并保持进度
+function setSongSrc(song, mode) {
+  if (!song.inst || song._src === mode) return;
+  song._src = mode;
+  const el = song._el;
+  if (el && el.srcBox) {
+    el.srcBox.dataset.mode = mode;
+    el.srcBox.querySelectorAll('.src-opt').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  }
+  if (currentSong !== song) return;
+  const t = songAudio.currentTime;
+  const playing = !songAudio.paused;
+  if (el && el.dur) el.dur.textContent = '';
+  songAudio.src = songSrcOf(song);
+  songAudio.addEventListener('loadedmetadata', () => {
+    try { songAudio.currentTime = Math.min(t, (songAudio.duration || t) - 0.05); } catch (e) { /* 忽略 */ }
+    if (playing) songAudio.play().catch(() => {});
+  }, { once: true });
+  songAudio.load();
+}
+
 function toggleSong(song) {
   const el = song._el;
 
@@ -573,7 +611,7 @@ function toggleSong(song) {
   }
 
   if (currentSong !== song) {
-    songAudio.src = song.audio;
+    songAudio.src = songSrcOf(song);
     currentSong = song;
   }
 
