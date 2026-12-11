@@ -278,6 +278,24 @@ footer{
 .tab.on{background:linear-gradient(90deg,#ff7600 0%,#f39800 100%);border-color:#f39800;color:#fff;font-weight:600}
 
 /* ── 歌曲 ── */
+/* ── 原曲 / 伴奏 切换 ── */
+.song-src{
+  position:relative;display:inline-flex;margin-top:9px;padding:2px;border-radius:999px;
+  background:#f3eee7;border:1px solid #e9e9e7;
+}
+.song-src::before{
+  content:'';position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);
+  border-radius:999px;background:linear-gradient(135deg,#ff7600 0%,#f39800 100%);
+  transition:transform .2s ease;
+}
+.song-src[data-mode="inst"]::before{transform:translateX(100%)}
+.src-opt{
+  position:relative;z-index:1;border:0;background:none;font-family:inherit;
+  font-size:11.5px;letter-spacing:.04em;color:#8b8f98;padding:3px 11px;border-radius:999px;
+  cursor:pointer;transition:color .18s;
+}
+.src-opt.on{color:#fff}
+
 /* ── 歌曲：独唱 / 合唱 分组 ── */
 .song-sec{margin:6px 0 40px}
 .song-sec-t{
