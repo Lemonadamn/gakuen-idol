@@ -431,8 +431,10 @@ function createSongCard(song, showIdols) {
   const card = document.createElement('div');
   card.className = 'song-card';
   card.innerHTML = `
-      <div class="disc" data-id="${song.id}">
-        <img loading="lazy" decoding="async" src="${song.poster}" alt="${song.title}">
+      <div class="disc-box"><span class="disc-glow"></span>
+        <div class="disc" data-id="${song.id}">
+          <img loading="lazy" decoding="async" src="${song.poster}" alt="${song.title}">
+        </div>
       </div>
       <div class="song-name">${song.titleZh ? `${song.title}（${song.titleZh}）` : song.title}</div>
       ${showIdols ? `<div class="song-idols">${idolNames(song.idols)}</div>` : ''}
@@ -446,13 +448,15 @@ function createSongCard(song, showIdols) {
       </div>` : ''}`;
 
   const disc = card.querySelector('.disc');
+  const box = card.querySelector('.disc-box');
+  const glow = card.querySelector('.disc-glow');
   const fill = card.querySelector('.song-prog-fill');
   const cur = card.querySelector('.t-cur');
   const dur = card.querySelector('.t-dur');
   const track = card.querySelector('.song-prog-track');
   const srcBox = card.querySelector('.song-src');
 
-  song._el = { card, disc, fill, cur, dur, track, srcBox };
+  song._el = { card, disc, box, glow, fill, cur, dur, track, srcBox };
 
   disc.onclick = () => toggleSong(song);
 
@@ -563,6 +567,7 @@ function stopSong(song, reset = true) {
   const el = song && song._el;
   if (!el) return;
   el.disc.classList.remove('spinning');
+  glowOff(song);
   if (reset) {
     el.fill.style.width = '0%';
     el.cur.textContent = '0:00';
@@ -595,6 +600,75 @@ function setSongSrc(song, mode) {
   songAudio.load();
 }
 
+/* ── 播放中的光晕：跟着低频节奏胀缩 ── */
+let audioCtx = null;
+let analyser = null;
+let freqData = null;
+let glowRaf = 0;
+
+function ensureAnalyser() {
+  if (analyser) return Promise.resolve(true);
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return Promise.resolve(false);
+  if (!audioCtx) {
+    try { audioCtx = new Ctx(); } catch (e) { return Promise.resolve(false); }
+  }
+  // 只在上下文真的跑起来之后才接管音频，否则会变成没声音
+  return audioCtx.resume().then(() => {
+    if (audioCtx.state !== 'running' || analyser) return !!analyser;
+    const srcNode = audioCtx.createMediaElementSource(songAudio);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 512;
+    analyser.smoothingTimeConstant = 0.72;
+    srcNode.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    return true;
+  }).catch(() => false);
+}
+
+function glowOn(song) {
+  const el = song && song._el;
+  if (!el || !el.box) return;
+  el.box.classList.add('playing', 'beat');   // 先给个 CSS 节拍，接上真实频谱再换掉
+  ensureAnalyser().then(ok => {
+    if (!ok || currentSong !== song || songAudio.paused) return;
+    el.box.classList.remove('beat');
+    if (!glowRaf) glowRaf = requestAnimationFrame(glowStep);
+  });
+}
+
+function glowOff(song) {
+  const el = song && song._el;
+  if (el && el.box) {
+    el.box.classList.remove('playing', 'beat');
+    if (el.glow) {
+      el.glow.style.setProperty('--pulse', '1');
+      el.glow.style.opacity = '';
+    }
+  }
+  if (glowRaf && (!currentSong || songAudio.paused)) {
+    cancelAnimationFrame(glowRaf);
+    glowRaf = 0;
+  }
+}
+
+function glowStep() {
+  glowRaf = 0;
+  const song = currentSong;
+  if (!song || songAudio.paused || !analyser) return;
+  const el = song._el;
+  if (el && el.glow) {
+    analyser.getByteFrequencyData(freqData);
+    let sum = 0;
+    for (let i = 1; i <= 14; i++) sum += freqData[i];   // 低频当节拍
+    const v = Math.min(1, sum / 14 / 160);
+    el.glow.style.setProperty('--pulse', (1 + v * 0.22).toFixed(3));
+    el.glow.style.opacity = (0.4 + v * 0.6).toFixed(2);
+  }
+  glowRaf = requestAnimationFrame(glowStep);
+}
+
 function toggleSong(song) {
   const el = song._el;
 
@@ -602,6 +676,7 @@ function toggleSong(song) {
   if (currentSong === song && !songAudio.paused) {
     songAudio.pause();
     el.disc.classList.remove('spinning');
+    glowOff(song);
     return;
   }
 
@@ -617,6 +692,7 @@ function toggleSong(song) {
 
   songAudio.play().then(() => {
     el.disc.classList.add('spinning');
+    glowOn(song);
   }).catch(() => {});
 }
 
