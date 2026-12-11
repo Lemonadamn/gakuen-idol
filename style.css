@@ -322,23 +322,14 @@ footer{
   gap:clamp(20px,3vw,40px);padding:8px 0 20px;
 }
 .song-card{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:290px;width:100%;margin:0 auto;height:100%}
-.disc-box{position:relative;width:100%}
-.disc-glow{
-  position:absolute;left:50%;top:50%;width:116%;aspect-ratio:1;pointer-events:none;z-index:0;
-  transform:translate(-50%,-50%) scale(var(--pulse,1));transform-origin:50% 50%;
-  border-radius:50%;opacity:0;filter:blur(14px);
-  background:radial-gradient(circle,rgba(255,150,30,.72) 22%,rgba(243,152,0,.5) 48%,rgba(255,110,0,.18) 64%,rgba(255,118,0,0) 76%);
-  transition:opacity .28s ease;
-  will-change:transform,opacity;
-}
-.disc-box.playing .disc-glow{opacity:.6}
-.disc-box.playing.beat .disc-glow{animation:glowBeat .54s ease-in-out infinite alternate}
-@keyframes glowBeat{
-  from{opacity:.4;transform:translate(-50%,-50%) scale(.96)}
-  to{opacity:.95;transform:translate(-50%,-50%) scale(1.18)}
+.disc-box{position:relative;width:100%;transform:scale(var(--pulse,1));transform-origin:50% 50%;will-change:transform}
+.disc-box.playing.beat{animation:discBeat .54s ease-in-out infinite alternate}
+@keyframes discBeat{
+  from{transform:scale(.98)}
+  to{transform:scale(1.07)}
 }
 @media (prefers-reduced-motion: reduce){
-  .disc-box.playing.beat .disc-glow{animation:none;opacity:.55}
+  .disc-box.playing.beat{animation:none;transform:none}
 }
 .disc{
   position:relative;z-index:1;width:100%;aspect-ratio:1;border-radius:50%;
