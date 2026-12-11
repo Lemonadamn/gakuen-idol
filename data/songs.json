@@ -8,7 +8,8 @@
       "mao"
     ],
     "poster": "img/songs/unbalance.webp",
-    "audio": "audio/songs/unbalance.mp3"
+    "audio": "audio/songs/unbalance.mp3",
+    "inst": "audio/songs/unbalance_inst.mp3"
   },
   {
     "id": "kokon",
@@ -118,7 +119,8 @@
       "sena"
     ],
     "poster": "img/songs/choochoo.webp",
-    "audio": "audio/songs/choochoo.mp3"
+    "audio": "audio/songs/choochoo.mp3",
+    "inst": "audio/songs/choochoo_inst.mp3"
   },
   {
     "id": "kirakira",
@@ -128,7 +130,8 @@
       "sumika"
     ],
     "poster": "img/songs/kirakira.webp",
-    "audio": "audio/songs/kirakira.mp3"
+    "audio": "audio/songs/kirakira.mp3",
+    "inst": "audio/songs/kirakira_inst.mp3"
   },
   {
     "id": "mite",
@@ -158,7 +161,8 @@
       "kotone"
     ],
     "poster": "img/songs/shukishuki.webp",
-    "audio": "audio/songs/shukishuki.mp3"
+    "audio": "audio/songs/shukishuki.mp3",
+    "inst": "audio/songs/shukishuki_inst.mp3"
   },
   {
     "id": "solfege",
@@ -370,7 +374,8 @@
       "sena"
     ],
     "poster": "img/songs/cosmetic.webp",
-    "audio": "audio/songs/cosmetic.mp3"
+    "audio": "audio/songs/cosmetic.mp3",
+    "inst": "audio/songs/cosmetic_inst.mp3"
   },
   {
     "id": "ride_on_beat",
@@ -440,7 +445,8 @@
       "saki"
     ],
     "poster": "img/songs/fighting_my_way.webp",
-    "audio": "audio/songs/fighting_my_way.mp3"
+    "audio": "audio/songs/fighting_my_way.mp3",
+    "inst": "audio/songs/fighting_my_way_inst.mp3"
   },
   {
     "id": "sekaiichi",
@@ -645,7 +651,8 @@
       "tsubame"
     ],
     "poster": "img/songs/my_stage.webp",
-    "audio": "audio/songs/my_stage.mp3"
+    "audio": "audio/songs/my_stage.mp3",
+    "inst": "audio/songs/my_stage_inst.mp3"
   },
   {
     "id": "fuwafuwa",
@@ -655,7 +662,8 @@
       "kotone"
     ],
     "poster": "img/songs/fuwafuwa.webp",
-    "audio": "audio/songs/fuwafuwa.mp3"
+    "audio": "audio/songs/fuwafuwa.mp3",
+    "inst": "audio/songs/fuwafuwa_inst.mp3"
   },
   {
     "id": "tokimeki_emotion",
@@ -666,7 +674,8 @@
       "sumika"
     ],
     "poster": "img/songs/tokimeki_emotion.webp",
-    "audio": "audio/songs/tokimeki_emotion.mp3"
+    "audio": "audio/songs/tokimeki_emotion.mp3",
+    "inst": "audio/songs/tokimeki_emotion_inst.mp3"
   },
   {
     "id": "michinaru",
