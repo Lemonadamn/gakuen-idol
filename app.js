@@ -431,7 +431,7 @@ function createSongCard(song, showIdols) {
   const card = document.createElement('div');
   card.className = 'song-card';
   card.innerHTML = `
-      <div class="disc-box"><span class="disc-glow"></span>
+      <div class="disc-box">
         <div class="disc" data-id="${song.id}">
           <img loading="lazy" decoding="async" src="${song.poster}" alt="${song.title}">
         </div>
@@ -449,14 +449,13 @@ function createSongCard(song, showIdols) {
 
   const disc = card.querySelector('.disc');
   const box = card.querySelector('.disc-box');
-  const glow = card.querySelector('.disc-glow');
   const fill = card.querySelector('.song-prog-fill');
   const cur = card.querySelector('.t-cur');
   const dur = card.querySelector('.t-dur');
   const track = card.querySelector('.song-prog-track');
   const srcBox = card.querySelector('.song-src');
 
-  song._el = { card, disc, box, glow, fill, cur, dur, track, srcBox };
+  song._el = { card, disc, box, fill, cur, dur, track, srcBox };
 
   disc.onclick = () => toggleSong(song);
 
@@ -642,10 +641,7 @@ function glowOff(song) {
   const el = song && song._el;
   if (el && el.box) {
     el.box.classList.remove('playing', 'beat');
-    if (el.glow) {
-      el.glow.style.setProperty('--pulse', '1');
-      el.glow.style.opacity = '';
-    }
+    el.box.style.setProperty('--pulse', '1');
   }
   if (glowRaf && (!currentSong || songAudio.paused)) {
     cancelAnimationFrame(glowRaf);
@@ -658,13 +654,12 @@ function glowStep() {
   const song = currentSong;
   if (!song || songAudio.paused || !analyser) return;
   const el = song._el;
-  if (el && el.glow) {
+  if (el && el.box) {
     analyser.getByteFrequencyData(freqData);
     let sum = 0;
     for (let i = 1; i <= 14; i++) sum += freqData[i];   // 低频当节拍
     const v = Math.min(1, sum / 14 / 160);
-    el.glow.style.setProperty('--pulse', (1 + v * 0.22).toFixed(3));
-    el.glow.style.opacity = (0.4 + v * 0.6).toFixed(2);
+    el.box.style.setProperty('--pulse', (1 + v * 0.1).toFixed(4));
   }
   glowRaf = requestAnimationFrame(glowStep);
 }
