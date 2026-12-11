@@ -326,7 +326,7 @@ footer{
 .disc-box.playing.beat{animation:discBeat .54s ease-in-out infinite alternate}
 @keyframes discBeat{
   from{transform:scale(.98)}
-  to{transform:scale(1.07)}
+  to{transform:scale(1.15)}
 }
 @media (prefers-reduced-motion: reduce){
   .disc-box.playing.beat{animation:none;transform:none}
