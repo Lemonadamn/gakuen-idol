@@ -659,7 +659,7 @@ function glowStep() {
     let sum = 0;
     for (let i = 1; i <= 14; i++) sum += freqData[i];   // 低频当节拍
     const v = Math.min(1, sum / 14 / 160);
-    el.box.style.setProperty('--pulse', (1 + v * 0.1).toFixed(4));
+    el.box.style.setProperty('--pulse', (1 + v * 0.15).toFixed(4));
   }
   glowRaf = requestAnimationFrame(glowStep);
 }
