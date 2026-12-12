@@ -675,9 +675,11 @@ function glowStep() {
     const sorted = riseWin.slice().sort((a, b) => a - b);
     const p95 = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))] || 0.7;
 
-    const v = Math.min(1, rise / Math.max(p95, 0.7));
-    // 快起慢落：鼓点瞬间放大，两拍之间落回去
-    beatV = Math.max(v, beatV * 0.82);
+    // 阈值抬一点：只有明显的一记鼓才触发，细小波动不跟着抖
+    const thr = Math.max(p95 * 1.3, 1.0);
+    const v = Math.min(1, rise / thr);
+    // 快起慢落：鼓点瞬间放大，落得比之前慢，看着不那么“抖”
+    beatV = Math.max(v, beatV * 0.92);
 
     el.box.style.setProperty('--pulse', (1 + beatV * 0.05).toFixed(4));
   }
