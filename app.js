@@ -679,7 +679,7 @@ function glowStep() {
     // 快起慢落：鼓点瞬间放大，两拍之间落回去
     beatV = Math.max(v, beatV * 0.82);
 
-    el.box.style.setProperty('--pulse', (1 + beatV * 0.15).toFixed(4));
+    el.box.style.setProperty('--pulse', (1 + beatV * 0.05).toFixed(4));
   }
   glowRaf = requestAnimationFrame(glowStep);
 }
