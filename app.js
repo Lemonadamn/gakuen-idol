@@ -2,6 +2,11 @@
 'use strict';
 
 const $ = s => document.querySelector(s);
+
+// 数据文件版本：每次发布改了 data/*.json 就把 DATA_V +1，并同步 index.html 的 app.js?v
+// 这样 JSON 可以吃 HTTP 缓存（Pages 是 max-age=600），不用每次进站都回源验证
+const DATA_V = 30;
+const dataUrl = name => `data/${name}.json?v=${DATA_V}`;
 let IDOLS = [];
 let SKINS = [];
 let STYLES = {};
@@ -24,15 +29,15 @@ let SONGS_LOADED = false;
 async function ensureSongs() {
   if (SONGS_LOADED) return;
   SONGS_LOADED = true;
-  SONGS = await fetch('data/songs.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []);
+  SONGS = await fetch(dataUrl('songs')).then(r => r.json()).catch(() => []);
 }
 
 async function boot() {
   const [raw, zh, skins, styles] = await Promise.all([
-    fetch('data/idols.json', { cache: 'no-cache' }).then(r => r.json()),
-    fetch('data/zh.json', { cache: 'no-cache' }).then(r => r.json()),
-    fetch('data/skins.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []),
-    fetch('data/styles.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []),
+    fetch(dataUrl('idols')).then(r => r.json()),
+    fetch(dataUrl('zh')).then(r => r.json()),
+    fetch(dataUrl('skins')).then(r => r.json()).catch(() => []),
+    fetch(dataUrl('styles')).then(r => r.json()).catch(() => []),
   ]);
   SKINS = skins;
   STYLES = Object.fromEntries(styles.map(s => [s.id, s]));
@@ -278,8 +283,21 @@ function renderSkinsFor(it) {
         <div>${sk.name}</div>
       </div>`;
     card.onclick = () => openSkin(sk, it);
+    // 悬停 / 手指按下：先把详情页要用的两张图（立绘大图 + 视频封面）拉进缓存
+    card.onmouseenter = () => prefetchSkin(sk);
+    card.ontouchstart = () => prefetchSkin(sk);
     grid.appendChild(card);
   }
+}
+
+// 皮肤详情预取：只预取图，视频仍然是点了 ▶ 才加载
+const pfSkins = new Set();
+function prefetchSkin(sk) {
+  if (!sk || pfSkins.has(sk.id)) return;
+  pfSkins.add(sk.id);
+  new Image().src = sk.base;
+  if (sk.poster) new Image().src = sk.poster;
+  else if (sk.awakenedType === 'image' && sk.awakened) new Image().src = sk.awakened;
 }
 
 function openSkin(sk, it, push = true) {
@@ -427,6 +445,26 @@ function tint(hex, a) {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 }
 
+/* ── 音频预取：面板打开时先拉前两首，悬停某张唱片再补它那首 ── */
+const pfAudios = new Map();
+
+function prefetchAudioUrl(url) {
+  if (!url || pfAudios.has(url) || pfAudios.size >= 4) return;
+  const a = new Audio();
+  a.preload = 'auto';
+  a.muted = true;
+  a.src = url;
+  a.load();
+  pfAudios.set(url, a);
+}
+
+function stopPrefetch() {
+  for (const a of pfAudios.values()) {
+    try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) { /* 忽略 */ }
+  }
+  pfAudios.clear();
+}
+
 function createSongCard(song, showIdols) {
   const card = document.createElement('div');
   card.className = 'song-card';
@@ -458,6 +496,9 @@ function createSongCard(song, showIdols) {
   song._el = { card, disc, box, fill, cur, dur, track, srcBox };
 
   disc.onclick = () => toggleSong(song);
+  // 悬停 / 手指按下唱片时，先把这条音轨拉进缓存（点了不干等）
+  disc.addEventListener('pointerenter', () => prefetchAudioUrl(songSrcOf(song)));
+  disc.addEventListener('touchstart', () => prefetchAudioUrl(songSrcOf(song)), { passive: true });
 
   if (srcBox) {
     srcBox.onclick = e => {
@@ -478,6 +519,7 @@ function createSongCard(song, showIdols) {
 // 收起面板时把这支歌停掉，避免「卡片没了但声音还在」
 function closePanel(panel) {
   if (!panel || panel.hidden) return;
+  stopPrefetch();
   const card = currentSong && currentSong._el && currentSong._el.card;
   if (card && panel.contains(card)) {
     songAudio.pause();
@@ -497,6 +539,11 @@ function fillPanel(panel, key, color, label, songs, showIdols) {
   const grid = panel.querySelector('.song-grid');
   songs.forEach(s => grid.appendChild(createSongCard(s, showIdols)));
   panel.hidden = false;
+  // 等面板画出来再悄悄预取前两首，免得和封面图抢带宽
+  setTimeout(() => {
+    if (panel.dataset.key !== key) return;
+    songs.slice(0, 2).forEach(s => prefetchAudioUrl(songSrcOf(s)));
+  }, 250);
 }
 
 function renderSongs() {
@@ -633,6 +680,10 @@ function glowOn(song) {
   const el = song && song._el;
   if (!el || !el.box) return;
   beatBase = 0; beatV = 0; riseWin.length = 0;   // 换歌重新起算
+  if (song.inst) {
+    // 有伴奏的歌：播起来后顺手把另一条也拉进缓存，拨滑块就不用等
+    prefetchAudioUrl(songSrcOf(song) === song.inst ? song.audio : song.inst);
+  }
   el.box.classList.add('playing', 'beat');   // 先给个 CSS 节拍，接上真实频谱再换掉
   ensureAnalyser().then(ok => {
     if (!ok || currentSong !== song || songAudio.paused) return;
@@ -736,7 +787,7 @@ let currentPhoto = null;
 async function ensureGallery() {
   if (GALLERY_LOADED) return;
   GALLERY_LOADED = true;
-  GALLERY = await fetch('data/gallery.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []);
+  GALLERY = await fetch(dataUrl('gallery')).then(r => r.json()).catch(() => []);
 }
 
 function renderGallery() {
