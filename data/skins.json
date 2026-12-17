@@ -1006,5 +1006,17 @@
     "awakenedType": "video",
     "awakened": "img/skins/rinami_shirushi/awakened.mp4",
     "poster": "img/skins/rinami_shirushi/poster.jpg"
+  },
+  {
+    "id": "misuzu_lalabai",
+    "idol": "misuzu",
+    "name": "海奏ララパイ",
+    "nameZh": "海奏摇篮曲",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/misuzu_lalabai/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/misuzu_lalabai/awakened.mp4",
+    "poster": "img/skins/misuzu_lalabai/poster.jpg"
   }
 ]
