@@ -687,5 +687,47 @@
     ],
     "poster": "img/songs/michinaru.webp",
     "audio": "audio/songs/michinaru.mp3"
+  },
+  {
+    "id": "lalabai",
+    "title": "海奏ララバイ",
+    "titleZh": "海奏摇篮曲",
+    "idols": [
+      "misuzu"
+    ],
+    "poster": "img/songs/lalabai.webp",
+    "audio": "audio/songs/lalabai.mp3"
+  },
+  {
+    "id": "howling_misuzu",
+    "title": "Howling over the World",
+    "titleZh": "向世界怒吼",
+    "idols": [
+      "misuzu"
+    ],
+    "poster": "img/songs/howling_misuzu.webp",
+    "audio": "audio/songs/howling_misuzu.mp3"
+  },
+  {
+    "id": "superlative",
+    "title": "Superlative",
+    "titleZh": "至高无上",
+    "idols": [
+      "misuzu"
+    ],
+    "poster": "img/songs/superlative.webp",
+    "audio": "audio/songs/superlative.mp3"
+  },
+  {
+    "id": "star_mine",
+    "title": "Star-mine",
+    "titleZh": "星之矿脉",
+    "idols": [
+      "ume",
+      "misuzu",
+      "sena"
+    ],
+    "poster": "img/songs/star_mine.webp",
+    "audio": "audio/songs/star_mine.mp3"
   }
 ]
