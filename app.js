@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 
 // 数据文件版本：每次发布改了 data/*.json 就把 DATA_V +1，并同步 index.html 的 app.js?v
 // 这样 JSON 可以吃 HTTP 缓存（Pages 是 max-age=600），不用每次进站都回源验证
-const DATA_V = 31;
+const DATA_V = 32;
 const dataUrl = name => `data/${name}.json?v=${DATA_V}`;
 let IDOLS = [];
 let SKINS = [];
