@@ -1018,5 +1018,77 @@
     "awakenedType": "video",
     "awakened": "img/skins/misuzu_lalabai/awakened.mp4",
     "poster": "img/skins/misuzu_lalabai/poster.jpg"
+  },
+  {
+    "id": "tsubame_cryeye",
+    "idol": "tsubame",
+    "name": "クライアイ",
+    "nameZh": "泪眼",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/tsubame_cryeye/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/tsubame_cryeye/awakened.mp4",
+    "poster": "img/skins/tsubame_cryeye/poster.jpg"
+  },
+  {
+    "id": "misuzu_veil",
+    "idol": "misuzu",
+    "name": "VEIL",
+    "nameZh": "面纱",
+    "rarity": "SSR",
+    "style": "anomaly",
+    "base": "img/skins/misuzu_veil/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/misuzu_veil/awakened.mp4",
+    "poster": "img/skins/misuzu_veil/poster.jpg"
+  },
+  {
+    "id": "ume_page",
+    "idol": "ume",
+    "name": "真っ白いページと水彩の主人公",
+    "nameZh": "纯白页和水彩的主人公",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/ume_page/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/ume_page/awakened.mp4",
+    "poster": "img/skins/ume_page/poster.jpg"
+  },
+  {
+    "id": "saki_wildestflower",
+    "idol": "saki",
+    "name": "Wildest Flower",
+    "nameZh": "最狂野之花",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/saki_wildestflower/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/saki_wildestflower/awakened.mp4",
+    "poster": "img/skins/saki_wildestflower/poster.jpg"
+  },
+  {
+    "id": "ume_garakuta",
+    "idol": "ume",
+    "name": "ガラクタロード",
+    "nameZh": "废物之路",
+    "rarity": "SSR",
+    "style": "sense",
+    "base": "img/skins/ume_garakuta/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/ume_garakuta/awakened.mp4",
+    "poster": "img/skins/ume_garakuta/poster.jpg"
+  },
+  {
+    "id": "kotone_garakuta",
+    "idol": "kotone",
+    "name": "ガラクタロード",
+    "nameZh": "废物之路",
+    "rarity": "SSR",
+    "style": "logic",
+    "base": "img/skins/kotone_garakuta/base.webp",
+    "awakenedType": "video",
+    "awakened": "img/skins/kotone_garakuta/awakened.mp4",
+    "poster": "img/skins/kotone_garakuta/poster.jpg"
   }
 ]
